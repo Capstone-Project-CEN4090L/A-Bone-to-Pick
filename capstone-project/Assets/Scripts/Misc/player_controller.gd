@@ -47,7 +47,8 @@ var fallsfx = preload("res://Assets/Sounds/fall.mp3")
 var bgmusic = preload("res://Assets/Sounds/stillalive.mp3")
 var boostsfx = preload("res://Assets/Sounds/boost.mp3")
 var getupsfx = preload("res://Assets/Sounds/getup.mp3")
-var deadsfx = preload("res://Assets/Sounds/fart.mp3")
+var deadsfx = preload("res://Assets/Sounds/dead.mp3")
+var hurtsfx = preload("res://Assets/Sounds/hurt.mp3")
 
 # Player character is named "skele"
 @onready var skele: AnimatedSprite2D = $AgentAnimator/AnimatedSprite2D
@@ -383,6 +384,8 @@ func take_damage(amount: int = 1, hitdirection: int = 0, bosshit: bool = false) 
 		die()
 		invincible = false
 	else:
+		$fall.stream = hurtsfx
+		$fall.play()
 		knockback_direction = hitdirection
 		if bosshit:
 			being_SUPER_knocked_back = true

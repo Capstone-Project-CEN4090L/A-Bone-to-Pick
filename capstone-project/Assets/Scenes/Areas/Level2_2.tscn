@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://dn014bt2bdakm" path="res://Assets/Sprites/tiles/backgroundv2.png" id="5_8ieuj"]
 [ext_resource type="Texture2D" uid="uid://csjrfv3kudcqw" path="res://Assets/Sprites/tiles/sdscdsss.png" id="6_37uvf"]
-[ext_resource type="PackedScene" uid="uid://70jcabwr0gh2" path="res://Assets/Scenes/Misc/player.tscn" id="6_r0mdy"]
 [ext_resource type="Texture2D" uid="uid://b0ytnld5ah6s4" path="res://Assets/Sprites/tiles/sdscd.png" id="7_eevpb"]
 [ext_resource type="Texture2D" uid="uid://c5flgqrn1wwc6" path="res://Assets/Sprites/tiles/maskssss2.png" id="8_s2e6l"]
 [ext_resource type="Texture2D" uid="uid://bdoochyino6d0" path="res://Assets/Sprites/tiles/vignettev2.png" id="9_7jv8i"]
@@ -11,7 +10,9 @@
 [ext_resource type="PackedScene" uid="uid://hci46fbkh2mo" path="res://Assets/Scenes/Obstacles/spike.tscn" id="12_ro3p1"]
 [ext_resource type="PackedScene" uid="uid://cyjrr6lrailc1" path="res://Assets/Scenes/Obstacles/mushroom.tscn" id="13_dltll"]
 [ext_resource type="PackedScene" uid="uid://b85enxy3lhm5l" path="res://Assets/Scenes/Powerups/invincibility_pickup.tscn" id="13_eloag"]
+[ext_resource type="PackedScene" uid="uid://ccvb7ggifdbq4" path="res://Assets/Scenes/Enemies/flying_enemy.tscn" id="13_s7gy3"]
 [ext_resource type="PackedScene" uid="uid://w4la0yn65g0p" path="res://Assets/Scenes/Enemies/pouncer.tscn" id="14_im7db"]
+[ext_resource type="PackedScene" uid="uid://dtkop6osm3u8k" path="res://Assets/Scenes/Enemies/bulky.tscn" id="14_n1dsu"]
 [ext_resource type="PackedScene" uid="uid://p3ih6dufe4qr" path="res://Assets/Scenes/Misc/SaveStation.tscn" id="14_s7gy3"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_diuls"]
@@ -358,14 +359,14 @@ texture = ExtResource("9_7jv8i")
 
 [node name="tile1_main" type="TileMapLayer" parent="." unique_id=961854212]
 scale = Vector2(0.4, 0.4)
-tile_map_data = PackedByteArray("AAAEAPb/AAACAAIAAAAFAPb/AAACAAIAAAAGAPb/AAACAAIAAAAHAPb/AAACAAIAAAAIAPb/AAACAAIAAAAIAPX/AAACAAIAAAAJAPX/AAACAAIAAAAKAPX/AAACAAIAAAALAPX/AAACAAIAAAAMAPX/AAACAAIAAAANAPX/AAACAAIAAAAOAPX/AAACAAIAAAAKAPb/AAACAAIAAAALAPb/AAACAAIAAAAMAPb/AAACAAIAAAANAPb/AAACAAIAAAAJAPb/AAACAAIAAAAOAPb/AAACAAIAAAAPAPb/AAACAAIAAAAVAPb/AAACAAIAAAAWAPb/AAACAAIAAAAXAPb/AAACAAIAAAAYAPb/AAACAAIAAAAZAPb/AAACAAIAAAAaAPb/AAACAAIAAAAbAPb/AAACAAIAAAAcAPb/AAACAAIAAAAdAPb/AAACAAIAAAAeAPb/AAACAAIAAAAfAPb/AAACAAIAAAAQAPb/AAACAAIAAAARAPb/AAACAAIAAAASAPb/AAACAAIAAAATAPb/AAACAAIAAAAUAPb/AAACAAIAAAAWAPX/AAACAAIAAAAXAPX/AAACAAIAAAAYAPX/AAACAAIAAAAZAPX/AAACAAIAAAAaAPX/AAACAAIAAAAbAPX/AAACAAIAAAAcAPX/AAACAAIAAAD7//v/AAAAAAMAAAD5//P/AAABAAMAAAD6//P/AAABAAMAAADs//3/AAABAAMAAADl//X/AAABAAMAAADi//D/AAAAAAMAAADi//H/AAAAAAMAAADi//L/AAAAAAMAAADi//P/AAAAAAMAAADi//T/AAAAAAMAAADo//P/AAAAAAMAAADo//T/AAAAAAMAAADo/+3/AAAAAAMAAADq//X/AAAAAAMAAADs//L/AAAAAAMAAADs//P/AAAAAAMAAADs//T/AAAAAAMAAADv//P/AAAAAAMAAADy/+z/AAAAAAMAAADy//H/AAAAAAMAAADy//L/AAAAAAMAAAD0/+z/AAABAAMAAAD1/+z/AAABAAMAAAD2/+z/AAABAAMAAAD1/+3/AAAAAAYAAADx/wAAAAABAAMAAADk//r/AAABAAMAAADl//r/AAABAAMAAADm//r/AAABAAMAAADk//j/AAABAAMAAADl//j/AAABAAMAAADm//j/AAABAAMAAADk//n/AAAAAAYAAADm//n/AAAAAAYAAAD3//f/AQAAAAMAAAD7//P/AAABAAMAAAD6//L/AAAAAAYAAAD5/wEAAAABAAMAAAD3//3/AAAAAAMAAAD0//H/AAABAAMAAAD1//H/AAABAAMAAAD2//H/AAABAAMAAAD+/wEAAAACAAUAAAACAAEAAAACAAEAAAD//wEAAAACAAEAAAAAAAEAAAACAAEAAAABAAEAAAACAAEAAAD+/wIAAAADAAEAAAD+/wMAAAADAAEAAAD+/wQAAAADAAEAAAD+/wUAAAADAAEAAAD//wUAAAADAAEAAAAAAAUAAAADAAEAAAABAAUAAAADAAEAAAACAAUAAAADAAEAAAACAAQAAAADAAEAAAACAAMAAAADAAEAAAACAAIAAAADAAEAAAABAAIAAAADAAEAAAAAAAIAAAADAAEAAAD//wIAAAADAAEAAAD//wMAAAADAAEAAAD//wQAAAADAAEAAAAAAAQAAAADAAEAAAABAAQAAAADAAEAAAABAAMAAAADAAEAAAAAAAMAAAADAAEAAAADAAEAAAADAAUAAAADAAUAAAADAAEAAAADAAQAAAADAAEAAAADAAMAAAADAAEAAAADAAIAAAADAAEAAAA=")
+tile_map_data = PackedByteArray("AAD7//v/AAAAAAMAAAD5//P/AAABAAMAAAD6//P/AAABAAMAAADs//3/AAABAAMAAADl//X/AAABAAMAAADi//D/AAAAAAMAAADi//H/AAAAAAMAAADi//L/AAAAAAMAAADi//P/AAAAAAMAAADi//T/AAAAAAMAAADo//P/AAAAAAMAAADo//T/AAAAAAMAAADo/+3/AAAAAAMAAADq//X/AAAAAAMAAADs//L/AAAAAAMAAADs//P/AAAAAAMAAADs//T/AAAAAAMAAADv//P/AAAAAAMAAADy/+z/AAAAAAMAAADy//H/AAAAAAMAAADy//L/AAAAAAMAAAD0/+z/AAABAAMAAAD1/+z/AAABAAMAAAD2/+z/AAABAAMAAAD1/+3/AAAAAAYAAADx/wAAAAABAAMAAADk//r/AAABAAMAAADl//r/AAABAAMAAADm//r/AAABAAMAAADk//j/AAABAAMAAADl//j/AAABAAMAAADm//j/AAABAAMAAADk//n/AAAAAAYAAADm//n/AAAAAAYAAAD3//f/AQAAAAMAAAD7//P/AAABAAMAAAD6//L/AAAAAAYAAAD5/wEAAAABAAMAAAD3//3/AAAAAAMAAAD0//H/AAABAAMAAAD1//H/AAABAAMAAAD2//H/AAABAAMAAAD+/wEAAAACAAUAAAACAAEAAAACAAEAAAD//wEAAAACAAEAAAAAAAEAAAACAAEAAAABAAEAAAACAAEAAAD+/wIAAAADAAEAAAD+/wMAAAADAAEAAAD+/wQAAAADAAEAAAD+/wUAAAADAAEAAAD//wUAAAADAAEAAAAAAAUAAAADAAEAAAABAAUAAAADAAEAAAACAAUAAAADAAEAAAACAAQAAAADAAEAAAACAAMAAAADAAEAAAACAAIAAAADAAEAAAABAAIAAAADAAEAAAAAAAIAAAADAAEAAAD//wIAAAADAAEAAAD//wMAAAADAAEAAAD//wQAAAADAAEAAAAAAAQAAAADAAEAAAABAAQAAAADAAEAAAABAAMAAAADAAEAAAAAAAMAAAADAAEAAAADAAEAAAADAAUAAAADAAUAAAADAAEAAAADAAQAAAADAAEAAAADAAMAAAADAAEAAAADAAIAAAADAAEAAAAAAPX/AAABAAMAAAABAPX/AAABAAMAAAACAPX/AAABAAMAAAADAPX/AAAAAAUAAAAEAPb/AAAAAAUAAAAFAPf/AAAAAAUAAAAGAPj/AAAAAAUAAAADAPb/AAAAAAMAAAAEAPf/AAAAAAMAAAAFAPj/AAAAAAMAAAAGAPL/AAAAAAQAAGAHAPP/AAAAAAQAAGAGAPH/AAAAAAMAAAAHAPL/AAAAAAMAAAAFAPH/AAABAAMAAAAEAPH/AAABAAMAAAADAPH/AAABAAMAAAACAPH/AAABAAMAAAABAPH/AAABAAMAAAAAAPH/AAABAAMAAAAHAPn/AAAAAAUAAAAIAPr/AAAAAAUAAAAHAPr/AAAAAAMAAAAGAPn/AAAAAAMAAAAIAPT/AAAAAAQAAGAJAPX/AAAAAAQAAGAHAPH/AAAAAAMAAAAIAPL/AAAAAAMAAAAIAPP/AAAAAAMAAAAJAPP/AAAAAAYAAAAJAPT/AAAAAAMAAAAKAPX/AAAAAAMAAAAJAPv/AAABAAMAAAAKAPv/AAABAAMAAAAIAPv/AAABAAMAAAAHAPv/AAABAAMAAAALAPv/AAABAAMAAAAMAPv/AAABAAMAAAANAPv/AAABAAMAAAAOAPv/AAABAAMAAAAPAPv/AAABAAMAAAAQAPv/AAABAAMAAAARAPv/AAABAAMAAAAAAOz/AAAAAAMAAAABAOz/AAAAAAMAAAACAOz/AAAAAAMAAAADAOz/AAAAAAMAAAAEAOz/AAAAAAMAAAAFAOz/AAAAAAMAAAAGAOz/AAAAAAMAAAAHAOz/AAAAAAMAAAAIAOz/AAAAAAMAAAAJAOz/AAAAAAMAAAAKAOz/AAAAAAMAAAALAOz/AAAAAAMAAAAMAOz/AAAAAAMAAAANAOz/AAAAAAMAAAAOAOz/AAAAAAMAAAAIAPH/AAAAAAUAAAAJAPL/AAAAAAUAAAAKAPP/AAAAAAUAAAALAPT/AAAAAAUAAAALAPX/AAAAAAMAAAAKAPT/AAAAAAMAAAAOAPX/AAABAAMAAAAPAPX/AAABAAMAAAAQAPX/AAABAAMAAAARAPX/AAABAAMAAAAOAPj/AAABAAMAAAASAPX/AAABAAMAAAATAPX/AAABAAMAAAAUAPX/AAABAAMAAAAVAPX/AAABAAMAAAAWAPX/AAABAAMAAAAXAPX/AAABAAMAAAAYAPX/AAABAAMAAAASAPv/AAABAAMAAAATAPv/AAABAAMAAAAUAPv/AAABAAMAAAAVAPv/AAABAAMAAAAWAPv/AAABAAMAAAAXAPv/AAABAAMAAAAYAPv/AAABAAMAAAAPAOz/AAAAAAMAAAAQAOz/AAAAAAMAAAARAOz/AAAAAAMAAAASAOz/AAAAAAMAAAATAOz/AAAAAAMAAAAUAOz/AAAAAAMAAAAVAOz/AAAAAAMAAAAWAOz/AAAAAAMAAAAXAOz/AAAAAAMAAAAYAOz/AAAAAAMAAAAZAOz/AAAAAAMAAAAaAOz/AAAAAAMAAAAbAOz/AAAAAAMAAAAcAOz/AAAAAAMAAAAdAOz/AAAAAAMAAAAeAOz/AAAAAAMAAAAfAOz/AAAAAAMAAAAgAOz/AAAAAAMAAAAZAPv/AAABAAMAAAAaAPv/AAABAAMAAAAbAPv/AAABAAMAAAAcAPv/AAABAAMAAAAdAPv/AAABAAMAAAAeAPv/AAABAAMAAAAfAPv/AAABAAMAAAAgAPv/AAABAAMAAAAhAPv/AAABAAMAAAAZAPX/AAABAAMAAAAaAPX/AAABAAMAAAAbAPX/AAABAAMAAAAcAPX/AAABAAMAAAAdAPX/AAABAAMAAAAeAPX/AAABAAMAAAAfAPX/AAABAAMAAAAgAPX/AAABAAMAAAAhAPX/AAABAAMAAAA=")
 tile_set = SubResource("TileSet_qsryv")
 
 [node name="tile2_background" type="TileMapLayer" parent="tile1_main" unique_id=774337476]
 z_index = -1
 position = Vector2(7.105426e-14, 1.4210852e-13)
 scale = Vector2(0.9999998, 0.9999998)
-tile_map_data = PackedByteArray("AAACAAAAAAAAAAYAAAAEAAQAAAAAAAMAAAAFAAQAAAAAAAMAAAAGAAQAAAAAAAMAAAD0/+z/AAACAAQAAAD0/+3/AAACAAQAAAD0/+7/AAACAAQAAAD0/+//AAACAAQAAAD2/+z/AAADAAQAAAD2/+3/AAADAAQAAAD2/+7/AAADAAQAAAD2/+//AAADAAQAAAD1/+z/AAADAAIAAAD1/+3/AAADAAIAAAD1/+7/AAADAAIAAAD1/+//AAADAAIAAAD0//D/AAACAAQAAAD2//D/AAADAAQAAAD1//D/AAADAAIAAAA=")
+tile_map_data = PackedByteArray("AAACAAAAAAAAAAYAAAAEAAQAAAAAAAMAAAAFAAQAAAAAAAMAAAAGAAQAAAAAAAMAAAD0/+z/AAACAAQAAAD0/+3/AAACAAQAAAD0/+7/AAACAAQAAAD0/+//AAACAAQAAAD2/+z/AAADAAQAAAD2/+3/AAADAAQAAAD2/+7/AAADAAQAAAD2/+//AAADAAQAAAD1/+z/AAADAAIAAAD1/+3/AAADAAIAAAD1/+7/AAADAAIAAAD1/+//AAADAAIAAAD0//D/AAACAAQAAAD2//D/AAADAAQAAAD1//D/AAADAAIAAAAJAPP/AAAAAAMAAAAAAO3/AAABAAQAAAAAAO7/AAABAAQAAAAAAO//AAABAAQAAAAAAPD/AAABAAQAAAAAAPH/AAABAAQAAAAAAPL/AAABAAQAAAAAAPP/AAABAAQAAAAAAPT/AAABAAQAAAABAPT/AAABAAQAAAACAPT/AAABAAQAAAADAPT/AAABAAQAAAADAPX/AAABAAQAAAAEAPX/AAABAAQAAAAEAPb/AAABAAQAAAAFAPb/AAABAAQAAAAFAPf/AAABAAQAAAAGAPf/AAABAAQAAAAGAPj/AAABAAQAAAAHAPj/AAABAAQAAAAHAPn/AAABAAQAAAAHAPr/AAABAAQAAAAIAPr/AAABAAQAAAAJAPr/AAABAAQAAAAKAPr/AAABAAQAAAALAPr/AAABAAQAAAAMAPr/AAABAAQAAAANAPr/AAABAAQAAAAOAPr/AAABAAQAAAAPAPr/AAABAAQAAAAQAPr/AAABAAQAAAARAPr/AAABAAQAAAASAPr/AAABAAQAAAATAPr/AAABAAQAAAAUAPr/AAABAAQAAAAVAPr/AAABAAQAAAAWAPr/AAABAAQAAAAXAPr/AAABAAQAAAAYAPr/AAABAAQAAAAZAPr/AAABAAQAAAAaAPr/AAABAAQAAAAbAPr/AAABAAQAAAAcAPr/AAABAAQAAAAdAPr/AAABAAQAAAAeAPr/AAABAAQAAAAfAPr/AAABAAQAAAAgAPr/AAABAAQAAAAhAPr/AAABAAQAAAABAO3/AAABAAQAAAACAO3/AAABAAQAAAADAO3/AAABAAQAAAAEAO3/AAABAAQAAAAFAO3/AAABAAQAAAAGAO3/AAABAAQAAAAHAO3/AAABAAQAAAAIAO3/AAABAAQAAAAJAO3/AAABAAQAAAAKAO3/AAABAAQAAAALAO3/AAABAAQAAAAMAO3/AAABAAQAAAANAO3/AAABAAQAAAAOAO3/AAABAAQAAAAPAO3/AAABAAQAAAAQAO3/AAABAAQAAAARAO3/AAABAAQAAAASAO3/AAABAAQAAAATAO3/AAABAAQAAAAUAO3/AAABAAQAAAAVAO3/AAABAAQAAAAWAO3/AAABAAQAAAAXAO3/AAABAAQAAAAYAO3/AAABAAQAAAAZAO3/AAABAAQAAAAaAO3/AAABAAQAAAAbAO3/AAABAAQAAAAcAO3/AAABAAQAAAAdAO3/AAABAAQAAAAeAO3/AAABAAQAAAAfAO3/AAABAAQAAAAgAO3/AAABAAQAAAAhAO3/AAABAAQAAAAhAO7/AAABAAQAAAAhAO//AAABAAQAAAAhAPD/AAABAAQAAAAhAPH/AAABAAQAAAAhAPL/AAABAAQAAAAhAPP/AAABAAQAAAAhAPT/AAABAAQAAAAhAPX/AAABAAQAAAAhAPb/AAABAAQAAAAhAPf/AAABAAQAAAAhAPj/AAABAAQAAAAhAPn/AAABAAQAAAALAPD/AAABAAQAAAALAO//AAABAAQAAAALAO7/AAABAAQAAAAKAO7/AAABAAQAAAAJAO7/AAABAAQAAAAIAO7/AAABAAQAAAAHAO7/AAABAAQAAAAGAO7/AAABAAQAAAAFAO7/AAABAAQAAAAEAO7/AAABAAQAAAADAO7/AAABAAQAAAACAO7/AAABAAQAAAABAO7/AAABAAQAAAABAO//AAABAAQAAAABAPD/AAABAAQAAAABAPH/AAABAAQAAAABAPL/AAABAAQAAAABAPP/AAABAAQAAAACAPP/AAABAAQAAAACAPL/AAABAAQAAAACAPH/AAABAAQAAAACAPD/AAABAAQAAAACAO//AAABAAQAAAADAO//AAABAAQAAAADAPD/AAABAAQAAAADAPH/AAABAAQAAAADAPL/AAABAAQAAAADAPP/AAABAAQAAAAEAPP/AAABAAQAAAAEAPL/AAABAAQAAAAEAPH/AAABAAQAAAAEAPD/AAABAAQAAAAEAO//AAABAAQAAAAFAO//AAABAAQAAAAFAPD/AAABAAQAAAAFAPH/AAABAAQAAAAFAPL/AAABAAQAAAAFAPP/AAABAAQAAAAFAPT/AAABAAQAAAAEAPT/AAABAAQAAAAFAPX/AAABAAQAAAAGAPX/AAABAAQAAAAGAPT/AAABAAQAAAAGAPP/AAABAAQAAAAGAPL/AAABAAQAAAAGAPH/AAABAAQAAAAGAPD/AAABAAQAAAAGAO//AAABAAQAAAAHAO//AAABAAQAAAAHAPD/AAABAAQAAAAHAPH/AAABAAQAAAAHAPL/AAABAAQAAAAHAPP/AAABAAQAAAAHAPT/AAABAAQAAAAHAPX/AAABAAQAAAAHAPb/AAABAAQAAAAGAPb/AAABAAQAAAAHAPf/AAABAAQAAAAIAPf/AAABAAQAAAAIAPb/AAABAAQAAAAIAPX/AAABAAQAAAAIAPT/AAABAAQAAAAIAPP/AAABAAQAAAAIAPL/AAABAAQAAAAIAPH/AAABAAQAAAAIAPD/AAABAAQAAAAIAO//AAABAAQAAAAJAO//AAABAAQAAAAJAPD/AAABAAQAAAAJAPH/AAABAAQAAAAJAPL/AAABAAQAAAAKAPL/AAABAAQAAAAKAPH/AAABAAQAAAAKAPD/AAABAAQAAAAKAO//AAABAAQAAAALAPH/AAABAAQAAAALAPL/AAABAAQAAAALAPP/AAABAAQAAAAKAPP/AAABAAQAAAAKAPT/AAABAAQAAAAJAPT/AAABAAQAAAAJAPX/AAABAAQAAAAJAPb/AAABAAQAAAAJAPf/AAABAAQAAAAJAPj/AAABAAQAAAAIAPj/AAABAAQAAAAIAPn/AAABAAQAAAAJAPn/AAABAAQAAAAKAPn/AAABAAQAAAAKAPj/AAABAAQAAAAKAPf/AAABAAQAAAAKAPb/AAABAAQAAAAKAPX/AAABAAQAAAALAPX/AAABAAQAAAALAPT/AAABAAQAAAAMAPT/AAABAAQAAAAMAPP/AAABAAQAAAAMAPL/AAABAAQAAAAMAPH/AAABAAQAAAAMAPD/AAABAAQAAAAMAO//AAABAAQAAAAMAO7/AAABAAQAAAANAO7/AAABAAQAAAANAO//AAABAAQAAAANAPD/AAABAAQAAAANAPH/AAABAAQAAAANAPL/AAABAAQAAAANAPP/AAABAAQAAAANAPT/AAABAAQAAAANAPX/AAABAAQAAAAMAPX/AAABAAQAAAAMAPb/AAABAAQAAAALAPb/AAABAAQAAAALAPf/AAABAAQAAAALAPj/AAABAAQAAAALAPn/AAABAAQAAAAMAPn/AAABAAQAAAAMAPj/AAABAAQAAAAMAPf/AAABAAQAAAANAPf/AAABAAQAAAANAPb/AAABAAQAAAAOAPb/AAABAAQAAAAOAPX/AAABAAQAAAAOAPT/AAABAAQAAAAOAPP/AAABAAQAAAAOAPL/AAABAAQAAAAOAPH/AAABAAQAAAAOAPD/AAABAAQAAAAOAO//AAABAAQAAAAOAO7/AAABAAQAAAAPAO7/AAABAAQAAAAPAO//AAABAAQAAAAPAPD/AAABAAQAAAAPAPH/AAABAAQAAAAPAPL/AAABAAQAAAAPAPP/AAABAAQAAAAPAPT/AAABAAQAAAAPAPX/AAABAAQAAAAPAPb/AAABAAQAAAAPAPf/AAABAAQAAAAOAPf/AAABAAQAAAAOAPj/AAABAAQAAAANAPj/AAABAAQAAAANAPn/AAABAAQAAAAOAPn/AAABAAQAAAAPAPn/AAABAAQAAAAPAPj/AAABAAQAAAAQAPj/AAABAAQAAAAQAPf/AAABAAQAAAAQAPb/AAABAAQAAAAQAPX/AAABAAQAAAAQAPT/AAABAAQAAAAQAPP/AAABAAQAAAAQAPL/AAABAAQAAAAQAPH/AAABAAQAAAAQAPD/AAABAAQAAAAQAO//AAABAAQAAAAQAO7/AAABAAQAAAARAO7/AAABAAQAAAARAO//AAABAAQAAAARAPD/AAABAAQAAAARAPH/AAABAAQAAAARAPL/AAABAAQAAAARAPP/AAABAAQAAAARAPT/AAABAAQAAAARAPX/AAABAAQAAAARAPb/AAABAAQAAAARAPf/AAABAAQAAAARAPj/AAABAAQAAAARAPn/AAABAAQAAAAQAPn/AAABAAQAAAASAPn/AAABAAQAAAASAPj/AAABAAQAAAASAPf/AAABAAQAAAASAPb/AAABAAQAAAASAPX/AAABAAQAAAASAPT/AAABAAQAAAASAPP/AAABAAQAAAASAPL/AAABAAQAAAASAPH/AAABAAQAAAASAPD/AAABAAQAAAASAO//AAABAAQAAAASAO7/AAABAAQAAAATAO7/AAABAAQAAAATAO//AAABAAQAAAATAPD/AAABAAQAAAATAPH/AAABAAQAAAATAPL/AAABAAQAAAATAPP/AAABAAQAAAATAPT/AAABAAQAAAATAPX/AAABAAQAAAATAPb/AAABAAQAAAATAPf/AAABAAQAAAATAPj/AAABAAQAAAATAPn/AAABAAQAAAAUAPn/AAABAAQAAAAUAPj/AAABAAQAAAAUAPf/AAABAAQAAAAUAPb/AAABAAQAAAAUAPX/AAABAAQAAAAUAPT/AAABAAQAAAAUAPP/AAABAAQAAAAUAPL/AAABAAQAAAAUAPH/AAABAAQAAAAUAPD/AAABAAQAAAAUAO//AAABAAQAAAAUAO7/AAABAAQAAAAVAO7/AAABAAQAAAAVAO//AAABAAQAAAAVAPD/AAABAAQAAAAVAPH/AAABAAQAAAAVAPL/AAABAAQAAAAVAPP/AAABAAQAAAAVAPT/AAABAAQAAAAVAPX/AAABAAQAAAAVAPb/AAABAAQAAAAVAPf/AAABAAQAAAAVAPj/AAABAAQAAAAVAPn/AAABAAQAAAAWAPn/AAABAAQAAAAWAPj/AAABAAQAAAAWAPf/AAABAAQAAAAWAPb/AAABAAQAAAAWAPX/AAABAAQAAAAWAPT/AAABAAQAAAAWAPP/AAABAAQAAAAWAPL/AAABAAQAAAAWAPH/AAABAAQAAAAWAPD/AAABAAQAAAAWAO//AAABAAQAAAAWAO7/AAABAAQAAAAXAO7/AAABAAQAAAAXAO//AAABAAQAAAAXAPD/AAABAAQAAAAXAPH/AAABAAQAAAAXAPL/AAABAAQAAAAXAPP/AAABAAQAAAAXAPT/AAABAAQAAAAXAPX/AAABAAQAAAAXAPb/AAABAAQAAAAXAPf/AAABAAQAAAAXAPj/AAABAAQAAAAXAPn/AAABAAQAAAAYAPn/AAABAAQAAAAYAPj/AAABAAQAAAAYAPf/AAABAAQAAAAYAPb/AAABAAQAAAAYAPX/AAABAAQAAAAYAPT/AAABAAQAAAAYAPP/AAABAAQAAAAYAPL/AAABAAQAAAAYAPH/AAABAAQAAAAYAPD/AAABAAQAAAAYAO//AAABAAQAAAAYAO7/AAABAAQAAAAZAO7/AAABAAQAAAAZAO//AAABAAQAAAAZAPD/AAABAAQAAAAZAPH/AAABAAQAAAAZAPL/AAABAAQAAAAZAPP/AAABAAQAAAAZAPT/AAABAAQAAAAZAPX/AAABAAQAAAAZAPb/AAABAAQAAAAZAPf/AAABAAQAAAAZAPj/AAABAAQAAAAZAPn/AAABAAQAAAAaAPn/AAABAAQAAAAaAPj/AAABAAQAAAAaAPf/AAABAAQAAAAaAPb/AAABAAQAAAAaAPX/AAABAAQAAAAaAPT/AAABAAQAAAAaAPP/AAABAAQAAAAaAPL/AAABAAQAAAAaAPH/AAABAAQAAAAaAPD/AAABAAQAAAAaAO//AAABAAQAAAAaAO7/AAABAAQAAAAbAO7/AAABAAQAAAAbAO//AAABAAQAAAAbAPD/AAABAAQAAAAbAPH/AAABAAQAAAAbAPL/AAABAAQAAAAbAPP/AAABAAQAAAAbAPT/AAABAAQAAAAbAPX/AAABAAQAAAAbAPb/AAABAAQAAAAbAPf/AAABAAQAAAAbAPj/AAABAAQAAAAbAPn/AAABAAQAAAAcAPn/AAABAAQAAAAcAPj/AAABAAQAAAAcAPf/AAABAAQAAAAcAPb/AAABAAQAAAAcAPX/AAABAAQAAAAcAPT/AAABAAQAAAAcAPP/AAABAAQAAAAcAPL/AAABAAQAAAAcAPH/AAABAAQAAAAcAPD/AAABAAQAAAAcAO//AAABAAQAAAAcAO7/AAABAAQAAAAdAO7/AAABAAQAAAAdAO//AAABAAQAAAAdAPD/AAABAAQAAAAdAPH/AAABAAQAAAAdAPL/AAABAAQAAAAdAPP/AAABAAQAAAAdAPT/AAABAAQAAAAdAPX/AAABAAQAAAAdAPb/AAABAAQAAAAdAPf/AAABAAQAAAAdAPj/AAABAAQAAAAdAPn/AAABAAQAAAAeAPn/AAABAAQAAAAeAPj/AAABAAQAAAAeAPf/AAABAAQAAAAeAPb/AAABAAQAAAAeAPX/AAABAAQAAAAeAPT/AAABAAQAAAAeAPP/AAABAAQAAAAeAPL/AAABAAQAAAAeAPH/AAABAAQAAAAeAPD/AAABAAQAAAAeAO//AAABAAQAAAAeAO7/AAABAAQAAAAfAO7/AAABAAQAAAAfAO//AAABAAQAAAAfAPD/AAABAAQAAAAfAPH/AAABAAQAAAAfAPL/AAABAAQAAAAfAPP/AAABAAQAAAAfAPT/AAABAAQAAAAfAPX/AAABAAQAAAAfAPb/AAABAAQAAAAfAPf/AAABAAQAAAAfAPj/AAABAAQAAAAfAPn/AAABAAQAAAAgAPn/AAABAAQAAAAgAPj/AAABAAQAAAAgAPf/AAABAAQAAAAgAPb/AAABAAQAAAAgAPX/AAABAAQAAAAgAPT/AAABAAQAAAAgAPP/AAABAAQAAAAgAPL/AAABAAQAAAAgAPH/AAABAAQAAAAgAPD/AAABAAQAAAAgAO//AAABAAQAAAAgAO7/AAABAAQAAAA=")
 tile_set = SubResource("TileSet_qsryv")
 
 [node name="Spikes" type="TileMapLayer" parent="tile1_main" unique_id=1258249376]
@@ -373,7 +374,7 @@ tile_map_data = PackedByteArray("AAAEAAMAAAAAAAAAAQAFAAMAAAAAAAAAAQAGAAMAAAAAAAA
 tile_set = SubResource("TileSet_bt8tb")
 
 [node name="Mushrooms" type="TileMapLayer" parent="tile1_main" unique_id=1195483775]
-tile_map_data = PackedByteArray("AAD6//v/AAAAAAAAAWD4//f/AAAAAAAAAVDl//T/AAAAAAAAAQDq//T/AAAAAAAAAQDv//L/AAAAAAAAAQDx////AAAAAAAAAQDl//f/AAAAAAAAAQD5/wAAAAAAAAAAAQA=")
+tile_map_data = PackedByteArray("AAD6//v/AAAAAAAAAWD4//f/AAAAAAAAAVDl//T/AAAAAAAAAQDq//T/AAAAAAAAAQDv//L/AAAAAAAAAQDx////AAAAAAAAAQDl//f/AAAAAAAAAQD5/wAAAAAAAAAAAQAOAPr/AAAAAAAAAQAOAPf/AAAAAAAAAQA=")
 tile_set = SubResource("TileSet_8w5ac")
 
 [node name="OneWayWall" type="TileMapLayer" parent="tile1_main" unique_id=951201709]
@@ -392,82 +393,117 @@ checkpoint_id = "137"
 position = Vector2(-651, -1033)
 area = "pink"
 
-[node name="Player" parent="." unique_id=1833664872 instance=ExtResource("6_r0mdy")]
-position = Vector2(25, -22)
+[node name="FlyingEnemy" parent="." unique_id=839433531 instance=ExtResource("13_s7gy3")]
+position = Vector2(403.00003, -1110)
+
+[node name="bulky" parent="." unique_id=2133663499 instance=ExtResource("14_n1dsu")]
+position = Vector2(1226, -335)
+scale = Vector2(1, 1)
+
+[node name="pouncer" parent="." unique_id=745749549 instance=ExtResource("14_im7db")]
+position = Vector2(1403, -336)
+scale = Vector2(1, 1)
+
+[node name="pouncer3" parent="." unique_id=1164090822 instance=ExtResource("14_im7db")]
+position = Vector2(1695, -349)
+
+[node name="FlyingEnemy2" parent="." unique_id=52063372 instance=ExtResource("13_s7gy3")]
+position = Vector2(1309, -482)
+scale = Vector2(1.5, 1.5)
+
+[node name="bulky3" parent="." unique_id=1151510820 instance=ExtResource("14_n1dsu")]
+position = Vector2(1982, -348)
+
+[node name="pouncer4" parent="." unique_id=764234756 instance=ExtResource("14_im7db")]
+position = Vector2(1232, -761)
+scale = Vector2(3, 3)
+
+[node name="FlyingEnemy3" parent="." unique_id=510856165 instance=ExtResource("13_s7gy3")]
+position = Vector2(1468, -968)
+scale = Vector2(5, 5)
+
+[node name="bulky4" parent="." unique_id=56564463 instance=ExtResource("14_n1dsu")]
+position = Vector2(1777, -759)
+scale = Vector2(3, 3)
+
+[node name="FlyingEnemy4" parent="." unique_id=2098886947 instance=ExtResource("13_s7gy3")]
+position = Vector2(1839.0001, -491.00003)
 
 [connection signal="body_entered" from="tile1_main/Spikes/spike" to="tile1_main/Spikes/spike" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233880" to="tile1_main/Spikes/@Area2D@233880" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233881" to="tile1_main/Spikes/@Area2D@233881" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233882" to="tile1_main/Spikes/@Area2D@233882" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233883" to="tile1_main/Spikes/@Area2D@233883" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233884" to="tile1_main/Spikes/@Area2D@233884" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233885" to="tile1_main/Spikes/@Area2D@233885" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233886" to="tile1_main/Spikes/@Area2D@233886" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233887" to="tile1_main/Spikes/@Area2D@233887" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233888" to="tile1_main/Spikes/@Area2D@233888" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233889" to="tile1_main/Spikes/@Area2D@233889" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233890" to="tile1_main/Spikes/@Area2D@233890" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233891" to="tile1_main/Spikes/@Area2D@233891" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233892" to="tile1_main/Spikes/@Area2D@233892" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233893" to="tile1_main/Spikes/@Area2D@233893" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233894" to="tile1_main/Spikes/@Area2D@233894" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233895" to="tile1_main/Spikes/@Area2D@233895" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233896" to="tile1_main/Spikes/@Area2D@233896" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233897" to="tile1_main/Spikes/@Area2D@233897" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233898" to="tile1_main/Spikes/@Area2D@233898" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233899" to="tile1_main/Spikes/@Area2D@233899" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233900" to="tile1_main/Spikes/@Area2D@233900" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233901" to="tile1_main/Spikes/@Area2D@233901" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233902" to="tile1_main/Spikes/@Area2D@233902" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233903" to="tile1_main/Spikes/@Area2D@233903" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233904" to="tile1_main/Spikes/@Area2D@233904" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233905" to="tile1_main/Spikes/@Area2D@233905" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233906" to="tile1_main/Spikes/@Area2D@233906" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233907" to="tile1_main/Spikes/@Area2D@233907" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233908" to="tile1_main/Spikes/@Area2D@233908" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233909" to="tile1_main/Spikes/@Area2D@233909" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233910" to="tile1_main/Spikes/@Area2D@233910" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233911" to="tile1_main/Spikes/@Area2D@233911" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233912" to="tile1_main/Spikes/@Area2D@233912" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233913" to="tile1_main/Spikes/@Area2D@233913" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233914" to="tile1_main/Spikes/@Area2D@233914" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233915" to="tile1_main/Spikes/@Area2D@233915" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233916" to="tile1_main/Spikes/@Area2D@233916" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233917" to="tile1_main/Spikes/@Area2D@233917" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233918" to="tile1_main/Spikes/@Area2D@233918" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233919" to="tile1_main/Spikes/@Area2D@233919" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233920" to="tile1_main/Spikes/@Area2D@233920" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233921" to="tile1_main/Spikes/@Area2D@233921" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233922" to="tile1_main/Spikes/@Area2D@233922" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233923" to="tile1_main/Spikes/@Area2D@233923" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233924" to="tile1_main/Spikes/@Area2D@233924" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233925" to="tile1_main/Spikes/@Area2D@233925" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233926" to="tile1_main/Spikes/@Area2D@233926" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233927" to="tile1_main/Spikes/@Area2D@233927" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233928" to="tile1_main/Spikes/@Area2D@233928" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233929" to="tile1_main/Spikes/@Area2D@233929" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233930" to="tile1_main/Spikes/@Area2D@233930" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233931" to="tile1_main/Spikes/@Area2D@233931" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233932" to="tile1_main/Spikes/@Area2D@233932" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233933" to="tile1_main/Spikes/@Area2D@233933" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233934" to="tile1_main/Spikes/@Area2D@233934" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233935" to="tile1_main/Spikes/@Area2D@233935" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233936" to="tile1_main/Spikes/@Area2D@233936" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233937" to="tile1_main/Spikes/@Area2D@233937" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233938" to="tile1_main/Spikes/@Area2D@233938" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233939" to="tile1_main/Spikes/@Area2D@233939" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233940" to="tile1_main/Spikes/@Area2D@233940" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233941" to="tile1_main/Spikes/@Area2D@233941" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233942" to="tile1_main/Spikes/@Area2D@233942" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233943" to="tile1_main/Spikes/@Area2D@233943" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233944" to="tile1_main/Spikes/@Area2D@233944" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233945" to="tile1_main/Spikes/@Area2D@233945" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@233946" to="tile1_main/Spikes/@Area2D@233946" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487111" to="tile1_main/Spikes/@Area2D@487111" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487112" to="tile1_main/Spikes/@Area2D@487112" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487113" to="tile1_main/Spikes/@Area2D@487113" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487114" to="tile1_main/Spikes/@Area2D@487114" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487115" to="tile1_main/Spikes/@Area2D@487115" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487116" to="tile1_main/Spikes/@Area2D@487116" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487117" to="tile1_main/Spikes/@Area2D@487117" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487118" to="tile1_main/Spikes/@Area2D@487118" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487119" to="tile1_main/Spikes/@Area2D@487119" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487120" to="tile1_main/Spikes/@Area2D@487120" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487121" to="tile1_main/Spikes/@Area2D@487121" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487122" to="tile1_main/Spikes/@Area2D@487122" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487123" to="tile1_main/Spikes/@Area2D@487123" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487124" to="tile1_main/Spikes/@Area2D@487124" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487125" to="tile1_main/Spikes/@Area2D@487125" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487126" to="tile1_main/Spikes/@Area2D@487126" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487127" to="tile1_main/Spikes/@Area2D@487127" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487128" to="tile1_main/Spikes/@Area2D@487128" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487129" to="tile1_main/Spikes/@Area2D@487129" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487130" to="tile1_main/Spikes/@Area2D@487130" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487131" to="tile1_main/Spikes/@Area2D@487131" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487132" to="tile1_main/Spikes/@Area2D@487132" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487133" to="tile1_main/Spikes/@Area2D@487133" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487134" to="tile1_main/Spikes/@Area2D@487134" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487135" to="tile1_main/Spikes/@Area2D@487135" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487136" to="tile1_main/Spikes/@Area2D@487136" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487137" to="tile1_main/Spikes/@Area2D@487137" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487138" to="tile1_main/Spikes/@Area2D@487138" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487139" to="tile1_main/Spikes/@Area2D@487139" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487140" to="tile1_main/Spikes/@Area2D@487140" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487141" to="tile1_main/Spikes/@Area2D@487141" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487142" to="tile1_main/Spikes/@Area2D@487142" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487143" to="tile1_main/Spikes/@Area2D@487143" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487144" to="tile1_main/Spikes/@Area2D@487144" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487145" to="tile1_main/Spikes/@Area2D@487145" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487146" to="tile1_main/Spikes/@Area2D@487146" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487147" to="tile1_main/Spikes/@Area2D@487147" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487148" to="tile1_main/Spikes/@Area2D@487148" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487149" to="tile1_main/Spikes/@Area2D@487149" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487150" to="tile1_main/Spikes/@Area2D@487150" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487151" to="tile1_main/Spikes/@Area2D@487151" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487152" to="tile1_main/Spikes/@Area2D@487152" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487153" to="tile1_main/Spikes/@Area2D@487153" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487154" to="tile1_main/Spikes/@Area2D@487154" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487155" to="tile1_main/Spikes/@Area2D@487155" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487156" to="tile1_main/Spikes/@Area2D@487156" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487157" to="tile1_main/Spikes/@Area2D@487157" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487158" to="tile1_main/Spikes/@Area2D@487158" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487159" to="tile1_main/Spikes/@Area2D@487159" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487160" to="tile1_main/Spikes/@Area2D@487160" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487161" to="tile1_main/Spikes/@Area2D@487161" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487162" to="tile1_main/Spikes/@Area2D@487162" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487163" to="tile1_main/Spikes/@Area2D@487163" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487164" to="tile1_main/Spikes/@Area2D@487164" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487165" to="tile1_main/Spikes/@Area2D@487165" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487166" to="tile1_main/Spikes/@Area2D@487166" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487167" to="tile1_main/Spikes/@Area2D@487167" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487168" to="tile1_main/Spikes/@Area2D@487168" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487169" to="tile1_main/Spikes/@Area2D@487169" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487170" to="tile1_main/Spikes/@Area2D@487170" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487171" to="tile1_main/Spikes/@Area2D@487171" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487172" to="tile1_main/Spikes/@Area2D@487172" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487173" to="tile1_main/Spikes/@Area2D@487173" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487174" to="tile1_main/Spikes/@Area2D@487174" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487175" to="tile1_main/Spikes/@Area2D@487175" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487176" to="tile1_main/Spikes/@Area2D@487176" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@487177" to="tile1_main/Spikes/@Area2D@487177" method="_on_body_entered"]
 [connection signal="body_entered" from="tile1_main/Mushrooms/mushroom" to="tile1_main/Mushrooms/mushroom" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Mushrooms/@Area2D@233947" to="tile1_main/Mushrooms/@Area2D@233947" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Mushrooms/@Area2D@233948" to="tile1_main/Mushrooms/@Area2D@233948" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Mushrooms/@Area2D@233949" to="tile1_main/Mushrooms/@Area2D@233949" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Mushrooms/@Area2D@233950" to="tile1_main/Mushrooms/@Area2D@233950" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Mushrooms/@Area2D@233951" to="tile1_main/Mushrooms/@Area2D@233951" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Mushrooms/@Area2D@233952" to="tile1_main/Mushrooms/@Area2D@233952" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Mushrooms/@Area2D@233953" to="tile1_main/Mushrooms/@Area2D@233953" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Mushrooms/@Area2D@487178" to="tile1_main/Mushrooms/@Area2D@487178" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Mushrooms/@Area2D@487179" to="tile1_main/Mushrooms/@Area2D@487179" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Mushrooms/@Area2D@487180" to="tile1_main/Mushrooms/@Area2D@487180" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Mushrooms/@Area2D@487181" to="tile1_main/Mushrooms/@Area2D@487181" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Mushrooms/@Area2D@487182" to="tile1_main/Mushrooms/@Area2D@487182" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Mushrooms/@Area2D@487183" to="tile1_main/Mushrooms/@Area2D@487183" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Mushrooms/@Area2D@487184" to="tile1_main/Mushrooms/@Area2D@487184" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Mushrooms/@Area2D@487185" to="tile1_main/Mushrooms/@Area2D@487185" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/Mushrooms/@Area2D@487186" to="tile1_main/Mushrooms/@Area2D@487186" method="_on_body_entered"]

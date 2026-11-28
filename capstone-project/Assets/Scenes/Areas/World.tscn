@@ -31,13 +31,13 @@ position = Vector2(-2728, -1488)
 position = Vector2(-4340, -2790)
 
 [node name="Level2_1" parent="." unique_id=1688509363 instance=ExtResource("5_slcgd")]
-position = Vector2(-9413, -2783)
+position = Vector2(-9424, -2790)
 
 [node name="Level2_2" parent="." unique_id=955238897 instance=ExtResource("6_slcgd")]
-position = Vector2(-11921, -5454)
+position = Vector2(-11904, -5456)
 
 [node name="Level2_bonus" parent="." unique_id=1550907945 instance=ExtResource("7_qg88n")]
-position = Vector2(-6750, -5441)
+position = Vector2(-6882, -5456)
 
 [node name="Level3_1" parent="." unique_id=1637690709 instance=ExtResource("8_kkdlf")]
 position = Vector2(1488, -1426)
@@ -57,27 +57,38 @@ position = Vector2(3256, -5635)
 [node name="LevelA_1" parent="." unique_id=1478182947 instance=ExtResource("13_d14s2")]
 position = Vector2(-1426, -3286)
 
-[node name="Dash_Teleporter" parent="." unique_id=349261333 instance=ExtResource("14_2vqwk")]
-position = Vector2(615, -6450)
-scale = Vector2(3, 3)
-destination_spawn_id = "dash"
-
-[node name="Dash_Receiver" parent="." unique_id=1914136304 instance=ExtResource("15_uvc3f")]
-position = Vector2(-348, -945)
-spawn_id = "dash"
-
-[node name="Boss_Teleporter" parent="." unique_id=2049816952 instance=ExtResource("14_2vqwk")]
-position = Vector2(-1118, -6033)
-scale = Vector2(3, 3)
-teleport_type = 1
-destination_spawn_id = "boss"
-destination_scene = "uid://cvwe1pcj22xy5"
-
 [node name="Player" parent="." unique_id=1833664872 instance=ExtResource("16_uvc3f")]
-position = Vector2(-10359, -5181)
+position = Vector2(177, -15)
 normal_knockback = 150.0
 upgraded_knockback = 300.0
 normal_gravity_multiplier = 1.5
 low_gravity_multiplier = 0.3
 fall_limit_y = 2000.0
 fall_respawn_position = Vector2(-62, -78)
+
+[node name="Teleporters" type="Node2D" parent="." unique_id=1283475550]
+
+[node name="Dash_Teleporter" parent="Teleporters" unique_id=349261333 instance=ExtResource("14_2vqwk")]
+position = Vector2(615, -6450)
+scale = Vector2(3, 3)
+destination_spawn_id = "dash"
+
+[node name="Dash_Receiver" parent="Teleporters" unique_id=1914136304 instance=ExtResource("15_uvc3f")]
+position = Vector2(-348, -945)
+spawn_id = "dash"
+
+[node name="Boss_Teleporter" parent="Teleporters" unique_id=2049816952 instance=ExtResource("14_2vqwk")]
+position = Vector2(-1118, -6033)
+scale = Vector2(3, 3)
+teleport_type = 1
+destination_spawn_id = "boss"
+destination_scene = "uid://cvwe1pcj22xy5"
+
+[node name="Air_Attack_Teleporter" parent="Teleporters" unique_id=1297123768 instance=ExtResource("14_2vqwk")]
+position = Vector2(-6041, -5761)
+scale = Vector2(3, 3)
+destination_spawn_id = "air"
+
+[node name="Air_Attack_Receiver" parent="Teleporters" unique_id=1966443609 instance=ExtResource("15_uvc3f")]
+position = Vector2(-1336, -945)
+spawn_id = "air"
