@@ -12,6 +12,7 @@ const default_level := "res://Assets/Scenes/Areas/World.tscn"
 @onready var quit_button: Button = $quit_button
 
 
+
 func _ready() -> void:
 	Engine.time_scale = 1
 	UILayer.set_gameplay_ui(false)
@@ -20,7 +21,12 @@ func _ready() -> void:
 	await get_tree().create_timer(2.0).timeout
 	black_screen.modulate.a = 0
 	animation.play("title")
+	$whoosh.play()
+	var audio_tween := create_tween()
+	audio_tween.tween_method(func(linear_val: float) -> void:
+		$whoosh.volume_db = linear_to_db(linear_val), db_to_linear(-80.0), db_to_linear(0.0), 1.0)
 	await get_tree().create_timer(1.0).timeout
+	$crackle.play()
 	var tween := create_tween()
 	tween.tween_property(title, "modulate:a", 1.0, 2.0)
 	await tween.finished
@@ -38,6 +44,9 @@ func _on_new_game_button_pressed() -> void:
 	resume_game_button.disabled = true
 	options_button.disabled = true
 	quit_button.disabled = true
+	var audio_tween := create_tween()
+	audio_tween.tween_method(func(linear_val: float) -> void:
+		$crackle.volume_db = linear_to_db(linear_val), db_to_linear(0), db_to_linear(-80.0), 1.0)
 	SaveManager.delete_save()
 	SaveManager.new_game()
 	SceneManager.die_fade(default_level)
@@ -48,6 +57,9 @@ func _on_resume_game_button_pressed() -> void:
 	resume_game_button.disabled = true
 	options_button.disabled = true
 	quit_button.disabled = true
+	var audio_tween := create_tween()
+	audio_tween.tween_method(func(linear_val: float) -> void:
+		$crackle.volume_db = linear_to_db(linear_val), db_to_linear(0), db_to_linear(-80.0), 1.0)
 	if not SaveManager.load_game():
 		push_warning("Error: Continue pressed but could not load")
 		return
@@ -61,6 +73,12 @@ func _on_options_button_pressed() -> void:
 	pass
 	
 func _on_quit_button_pressed() -> void:
+	var audio_tween := create_tween()
+	audio_tween.tween_method(func(linear_val: float) -> void:
+		$crackle.volume_db = linear_to_db(linear_val), db_to_linear(0), db_to_linear(-80.0), 2.0)
+	var quit_tween := create_tween()
+	quit_tween.tween_property(black_screen, "modulate:a", 1.0, 2.0)
+	await quit_tween.finished
 	get_tree().quit()
 
 

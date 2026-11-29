@@ -14,7 +14,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="Capstone Project v3 develop_v2"
+config/name="A Bone to Pick (W.I.P.)"
 run/main_scene="uid://cmluvvp6j8q8v"
 config/features=PackedStringArray("4.7", "Forward Plus")
 run/max_fps=60

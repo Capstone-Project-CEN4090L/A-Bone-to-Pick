@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://cvwe1pcj22xy5"]
 
+[ext_resource type="Script" uid="uid://m0okobjfuiyj" path="res://Assets/Scenes/Areas/boss_test_arena.gd" id="1_7u36p"]
 [ext_resource type="PackedScene" uid="uid://70jcabwr0gh2" path="res://Assets/Scenes/Misc/player.tscn" id="1_negnu"]
 [ext_resource type="Texture2D" uid="uid://c3wao2qsxhcv4" path="res://Assets/Sprites/tiles/tileset3.png" id="2_6diyp"]
 [ext_resource type="Texture2D" uid="uid://dm3d8r0u3gh2b" path="res://Assets/Sprites/tiles/tileset_wip.png" id="3_stm8b"]
@@ -334,6 +335,7 @@ tile_size = Vector2i(155, 155)
 sources/0 = SubResource("TileSetScenesCollectionSource_rr4bj")
 
 [node name="BossTestArena" type="Node2D" unique_id=580756758 groups=["spike_controller"]]
+script = ExtResource("1_7u36p")
 
 [node name="boss_floor" type="TileMapLayer" parent="." unique_id=40436545]
 visible = false
@@ -366,6 +368,7 @@ tile_set = SubResource("TileSet_kd4fp")
 position = Vector2(1126, 43)
 scale = Vector2(1.1, 1.1)
 collision_mask = 33
+max_health = 240
 ceiling_spikes_right = [NodePath("../Boss Spikes/boss_spike"), NodePath("../Boss Spikes/boss_spike2"), NodePath("../Boss Spikes/boss_spike3"), NodePath("../Boss Spikes/boss_spike4"), NodePath("../Boss Spikes/boss_spike5"), NodePath("../Boss Spikes/boss_spike6"), NodePath("../Boss Spikes/boss_spike7"), NodePath("../Boss Spikes/boss_spike8"), NodePath("../Boss Spikes/boss_spike9"), NodePath("../Boss Spikes/boss_spike10"), NodePath("../Boss Spikes/boss_spike11"), NodePath("../Boss Spikes/boss_spike12"), NodePath("../Boss Spikes/boss_spike13"), NodePath("../Boss Spikes/boss_spike14"), NodePath("../Boss Spikes/boss_spike15")]
 ceiling_spikes_left = [NodePath("../Boss Spikes/boss_spike30"), NodePath("../Boss Spikes/boss_spike29"), NodePath("../Boss Spikes/boss_spike28"), NodePath("../Boss Spikes/boss_spike27"), NodePath("../Boss Spikes/boss_spike26"), NodePath("../Boss Spikes/boss_spike25"), NodePath("../Boss Spikes/boss_spike24"), NodePath("../Boss Spikes/boss_spike23"), NodePath("../Boss Spikes/boss_spike22"), NodePath("../Boss Spikes/boss_spike21"), NodePath("../Boss Spikes/boss_spike20"), NodePath("../Boss Spikes/boss_spike19"), NodePath("../Boss Spikes/boss_spike18"), NodePath("../Boss Spikes/boss_spike17"), NodePath("../Boss Spikes/boss_spike16")]
 start_delay = 3.0
@@ -519,20 +522,20 @@ texture = ExtResource("13_bf7a0")
 position = Vector2(561, 45)
 
 [connection signal="body_entered" from="tile1_main/spikes/spike" to="tile1_main/spikes/spike" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/spikes/@Area2D@162014" to="tile1_main/spikes/@Area2D@162014" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/spikes/@Area2D@162015" to="tile1_main/spikes/@Area2D@162015" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/spikes/@Area2D@162016" to="tile1_main/spikes/@Area2D@162016" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/spikes/@Area2D@162017" to="tile1_main/spikes/@Area2D@162017" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/spikes/@Area2D@162018" to="tile1_main/spikes/@Area2D@162018" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/spikes/@Area2D@162019" to="tile1_main/spikes/@Area2D@162019" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/spikes/@Area2D@162020" to="tile1_main/spikes/@Area2D@162020" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/spikes/@Area2D@162021" to="tile1_main/spikes/@Area2D@162021" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/spikes/@Area2D@162022" to="tile1_main/spikes/@Area2D@162022" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/spikes/@Area2D@162023" to="tile1_main/spikes/@Area2D@162023" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/spikes/@Area2D@162024" to="tile1_main/spikes/@Area2D@162024" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/spikes/@Area2D@162025" to="tile1_main/spikes/@Area2D@162025" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/spikes/@Area2D@162026" to="tile1_main/spikes/@Area2D@162026" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/spikes/@Area2D@112848" to="tile1_main/spikes/@Area2D@112848" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/spikes/@Area2D@112849" to="tile1_main/spikes/@Area2D@112849" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/spikes/@Area2D@112850" to="tile1_main/spikes/@Area2D@112850" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/spikes/@Area2D@112851" to="tile1_main/spikes/@Area2D@112851" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/spikes/@Area2D@112852" to="tile1_main/spikes/@Area2D@112852" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/spikes/@Area2D@112853" to="tile1_main/spikes/@Area2D@112853" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/spikes/@Area2D@112854" to="tile1_main/spikes/@Area2D@112854" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/spikes/@Area2D@112855" to="tile1_main/spikes/@Area2D@112855" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/spikes/@Area2D@112856" to="tile1_main/spikes/@Area2D@112856" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/spikes/@Area2D@112857" to="tile1_main/spikes/@Area2D@112857" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/spikes/@Area2D@112858" to="tile1_main/spikes/@Area2D@112858" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/spikes/@Area2D@112859" to="tile1_main/spikes/@Area2D@112859" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/spikes/@Area2D@112860" to="tile1_main/spikes/@Area2D@112860" method="_on_body_entered"]
 [connection signal="body_entered" from="tile1_main/mushrooms/mushroom" to="tile1_main/mushrooms/mushroom" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/mushrooms/@Area2D@162027" to="tile1_main/mushrooms/@Area2D@162027" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/mushrooms/@Area2D@162028" to="tile1_main/mushrooms/@Area2D@162028" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/mushrooms/@Area2D@162029" to="tile1_main/mushrooms/@Area2D@162029" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/mushrooms/@Area2D@112861" to="tile1_main/mushrooms/@Area2D@112861" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/mushrooms/@Area2D@112862" to="tile1_main/mushrooms/@Area2D@112862" method="_on_body_entered"]
+[connection signal="body_entered" from="tile1_main/mushrooms/@Area2D@112863" to="tile1_main/mushrooms/@Area2D@112863" method="_on_body_entered"]

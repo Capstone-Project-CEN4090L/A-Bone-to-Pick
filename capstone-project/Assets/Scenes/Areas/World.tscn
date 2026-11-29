@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://04lebjk1rbso" path="res://Assets/Sprites/background/layer3.png" id="19_ie2wu"]
 [ext_resource type="Texture2D" uid="uid://bigaimdahs51a" path="res://Assets/Sprites/background/layer4.png" id="20_f3okw"]
 [ext_resource type="Texture2D" uid="uid://bdoochyino6d0" path="res://Assets/Sprites/tiles/vignettev2.png" id="21_y23w7"]
+[ext_resource type="AudioStream" uid="uid://tgf621b4inhl" path="res://Assets/Sounds/music/World.mp3" id="22_7qf85"]
 
 [node name="World" type="Node2D" unique_id=870883978]
 
@@ -132,6 +133,7 @@ repeat_size = Vector2(3840, 0)
 texture = ExtResource("20_f3okw")
 
 [node name="Layer5" type="Parallax2D" parent="Background" unique_id=203056525]
+visible = false
 z_index = 2
 scale = Vector2(0.835, 0.835)
 scroll_scale = Vector2(0, 0)
@@ -141,10 +143,9 @@ scroll_offset = Vector2(649, 365)
 texture = ExtResource("21_y23w7")
 
 [node name="Player" parent="." unique_id=1833664872 instance=ExtResource("16_uvc3f")]
-position = Vector2(143, -15)
-normal_knockback = 150.0
-upgraded_knockback = 300.0
-normal_gravity_multiplier = 1.5
-low_gravity_multiplier = 0.3
-fall_limit_y = 1500.0
-fall_respawn_position = Vector2(-62, -78)
+position = Vector2(250, -15)
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=1467408983]
+stream = ExtResource("22_7qf85")
+volume_db = -15.0
+autoplay = true

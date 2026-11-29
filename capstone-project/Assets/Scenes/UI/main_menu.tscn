@@ -24,6 +24,8 @@
 [ext_resource type="Texture2D" uid="uid://b0s1jo7uort5e" path="res://Assets/Sprites/titlescreen/animationframes/21.png" id="22_n6yno"]
 [ext_resource type="Texture2D" uid="uid://dyvqtebyggt38" path="res://Assets/Sprites/titlescreen/title.png" id="23_2xqbw"]
 [ext_resource type="Texture2D" uid="uid://dhfj4wntaoi16" path="res://Assets/Sprites/titlescreen/title_options.png" id="24_474xi"]
+[ext_resource type="AudioStream" uid="uid://d31ie2pornuvf" path="res://Assets/Sounds/titlescreen/firewhoosh.mp3" id="25_xwaui"]
+[ext_resource type="AudioStream" uid="uid://df6h0w3hj6dv0" path="res://Assets/Sounds/titlescreen/firecrackle.mp3" id="26_svk1m"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_biyew"]
 animations = [{
@@ -204,6 +206,13 @@ offset_right = 1187.0
 offset_bottom = 640.0
 disabled = true
 text = "QUIT"
+
+[node name="whoosh" type="AudioStreamPlayer" parent="." unique_id=1694447722]
+stream = ExtResource("25_xwaui")
+volume_db = -80.0
+
+[node name="crackle" type="AudioStreamPlayer" parent="." unique_id=1116868628]
+stream = ExtResource("26_svk1m")
 
 [connection signal="animation_finished" from="Animation" to="." method="_on_animation_animation_finished"]
 [connection signal="pressed" from="new_game_button" to="." method="_on_new_game_button_pressed"]

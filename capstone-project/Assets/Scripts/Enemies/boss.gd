@@ -37,12 +37,14 @@ var dead: bool = false
 
 var jumpsfx = preload("res://Assets/Sounds/bossjump.mp3")
 var dashsfx = preload("res://Assets/Sounds/bossdash.mp3")
+var deadsfx = preload("res://Assets/Sounds/bossdeath.mp3")
 
 @onready var collision: CollisionShape2D = $CollisionShape2D
 @onready var attack_area: Area2D = $AttackArea
 @onready var dash_attack: CollisionShape2D = $AttackArea/dash_attack
 @onready var air_dash_attack: CollisionShape2D = $AttackArea/air_dash_attack
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var music: AudioStreamPlayer = $BossMusic
 
 func _ready():
 	health = max_health
@@ -63,7 +65,7 @@ func _physics_process(delta):
 
 	if roll == -1:
 		roll = 0
-		await get_tree().create_timer(start_delay).timeout
+		await get_tree().create_timer(start_delay, false).timeout
 		
 		if dead:
 			return
@@ -146,7 +148,7 @@ func flash() -> void:
 		if dead:
 			return
 		sprite.visible = !sprite.visible
-		await get_tree().create_timer(flash_timer).timeout
+		await get_tree().create_timer(flash_timer, false).timeout
 		timer += flash_timer
 	sprite.visible = true
 
@@ -155,7 +157,7 @@ func dash(dashcount: int):
 		return
 
 	sprite.play("boss_crouch")
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5, false).timeout
 	
 	if dead:
 		return
@@ -192,7 +194,7 @@ func update_dash_state() -> void:
 		velocity.x = 0.0
 		sprite.flip_h = !sprite.flip_h
 		print("Done Dashing")
-		await get_tree().create_timer(attack_cooldown).timeout
+		await get_tree().create_timer(attack_cooldown, false).timeout
 		if dead:
 			return
 		if roll != -2:
@@ -209,7 +211,7 @@ func jump() -> void:
 		return
 
 	sprite.play("boss_crouch")
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5, false).timeout
 	
 	if dead:
 		return
@@ -222,7 +224,7 @@ func jump() -> void:
 	velocity.y = jump_velocity
 	var target_x: float = left_point if direction < 0 else right_point
 	var dir = 1 if sprite.flip_h else -1
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.6, false).timeout
 	if dead:
 		return
 	$sfx.stream = dashsfx
@@ -231,7 +233,7 @@ func jump() -> void:
 	dashing = true
 	velocity.y = 0
 	velocity.x = dash_speed * dir
-	await get_tree().create_timer(0.85).timeout
+	await get_tree().create_timer(0.85, false).timeout
 	
 	if dead:
 		return
@@ -248,7 +250,7 @@ func jump() -> void:
 	set_collision_mask_value(1, true)
 	sprite.play("boss")
 	print("Done Air Attacking")
-	await get_tree().create_timer(attack_cooldown).timeout
+	await get_tree().create_timer(attack_cooldown, false).timeout
 	
 	if dead:
 		return
@@ -270,10 +272,10 @@ func summon_spikes_right() -> void:
 		if !spike.has_method("fall"):
 			continue
 		spike.fall()
-		await get_tree().create_timer(spike_cooldown).timeout
+		await get_tree().create_timer(spike_cooldown, false).timeout
 	if dead:
 		return
-	await get_tree().create_timer(attack_cooldown).timeout
+	await get_tree().create_timer(attack_cooldown, false).timeout
 	if dead:
 		return
 	if roll != -2:
@@ -288,14 +290,18 @@ func summon_spikes_left() -> void:
 		if !spike.has_method("fall"):
 			continue
 		spike.fall()
-		await get_tree().create_timer(spike_cooldown).timeout
+		await get_tree().create_timer(spike_cooldown, false).timeout
 	if dead:
 		return
 
 func die() -> void:
 	if dead:
 		return
-	
+		
+	$sfx.stream = deadsfx
+	$sfx.volume_db = -2.0
+	$sfx.play()
+	music.stop()
 	Engine.time_scale = 0.25
 	
 	var tween = create_tween()
@@ -312,10 +318,9 @@ func die() -> void:
 	dash_attack.set_deferred("disabled", true)
 	air_dash_attack.set_deferred("disabled", true)
 	attack_area.set_deferred("monitoring", false)
-	$sfx.stop()
 	sprite.visible = true
 	sprite.play("boss_death")
-	await get_tree().create_timer(death_delay).timeout
+	await get_tree().create_timer(death_delay, false).timeout
 	queue_free()
 	SceneManager.go_to("res://Assets/Scenes/UI/main_menu.tscn")
 
