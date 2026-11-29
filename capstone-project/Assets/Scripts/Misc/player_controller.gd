@@ -8,6 +8,7 @@ var can_dash = true
 var can_jump = true
 var can_doublejump = false
 var can_airattack = false
+var is_attacking = false
 var is_airattacking = false
 var is_getup = false
 var dead = false
@@ -20,7 +21,8 @@ const SPEED = 350.0
 const JUMP_VELOCITY = -490.0
 var max_health: int
 var health: int
-var is_attacking = false
+var attack_cooldown: float = 0.5
+var attack_cooling_down: bool = false
 @export var normal_knockback: float = 150.0
 @export var upgraded_knockback: float = 300.0
 @export var normal_gravity_multiplier: float = 1.5
@@ -126,11 +128,15 @@ func _physics_process(delta: float) -> void:
 			skele_sword.play("air_attack")
 			$sfx.stream = shootsfx
 			$sfx.play()
-		elif is_on_floor() and !is_airattacking and !is_attacking:
+		elif is_on_floor() and !is_airattacking and !is_attacking and !attack_cooling_down:
+			attack_cooling_down = true
 			is_attacking = true
 			skele_sword.play("attack")
 			$sfx.stream = shootsfx
 			$sfx.play()
+			await get_tree().create_timer(attack_cooldown).timeout
+			attack_cooling_down = false
+			
 		#while is_on_floor() and Input.is_action_pressed("run"):
 			#if skele.flip_h:
 				#velocity.x = SPEED * -1
@@ -193,13 +199,9 @@ func _physics_process(delta: float) -> void:
 			sword.position.x = -11.0
 			sword.scale.x = -1.0
 		if is_on_floor():
-			if is_attacking:
-				#move character a little forward
-				
-				pass
-			elif direction == 0 and dead == false:
+			if direction == 0 and dead == false and !is_attacking:
 				skele.play("idle")
-			else:
+			elif !is_attacking:
 				skele.play("walk")
 		else:
 			if skele.animation == "boost" or skele.animation == "doublejump" or is_airattacking:
@@ -249,55 +251,6 @@ func _physics_process(delta: float) -> void:
 	
 	if is_on_floor() and is_airattacking:
 		cancel_air_attack()
-
-
-# Fires bullets from muzzle node
-#func shoot():
-	#if !can_shoot:
-		#return
-	#
-	#if skele.animation != "newdj_1":
-		#if get_tree().get_node_count_in_group("bullets") > 3:
-			#pass
-		#else:
-			#can_shoot = false
-			#
-			## Sets muzzle direction before bullet is created
-			#if !skele.flip_h:
-				#muzzle.rotation_degrees = 0
-				#muzzle.position = Vector2(18, 1)
-			#else:
-				#muzzle.rotation_degrees = 180
-				#muzzle.position = Vector2(-18, 1)
-			#
-			#$sfx.stream = shootsfx
-			#$sfx.play()
-			#
-			#var b = bullet.instantiate()
-			#b.transform = muzzle.global_transform
-			#
-			## Sets bullet direction based on player direction
-			#if skele.flip_h:
-				#b.direction = Vector2.LEFT
-			#else:
-				#b.direction = Vector2.RIGHT
-			#
-			#owner.add_child(b)
-			#
-			#if skele.animation != "newdj_2":
-				#if skele.animation == "jump" or skele.animation == "airshoot":
-					#skele.play("airshoot")
-				#elif skele.animation == "idle" or skele.animation == "shoot":
-					#skele.play("shoot")
-				#elif skele.animation == "doublejump" or skele.animation == "djshoot":
-					#skele.play("djshoot")
-				#elif skele.animation == "boost" or skele.animation == "boostshoot":
-					#skele.play("boostshoot")
-				#else:
-					#skele.play("walkshoot")
-			#
-			#await get_tree().create_timer(shoot_cooldown).timeout
-			#can_shoot = true
 
 func cancel_air_attack() -> void:
 	is_airattacking = false
