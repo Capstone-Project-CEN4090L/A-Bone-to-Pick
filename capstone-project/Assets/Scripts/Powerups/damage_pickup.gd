@@ -11,5 +11,5 @@ func _on_body_entered(body: Node2D) -> void:
 		var current_damage = SaveManager.get_player_value("damage")
 		if area == "green":
 			SaveManager.set_flag("green_damage_powerup_used", true)
-		SaveManager.set_player_value("damage", current_damage + 10)
+		SaveManager.set_player_value("damage", current_damage + 5)
 		queue_free()

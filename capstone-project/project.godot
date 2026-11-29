@@ -33,6 +33,9 @@ TeleportManager="*uid://4644hurwvndw"
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/size/resizable=false
+window/size/maximize_disabled=true
+window/size/window_width_override=1280
+window/size/window_height_override=720
 
 [input]
 

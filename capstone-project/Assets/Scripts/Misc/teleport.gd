@@ -47,7 +47,7 @@ func teleport() -> void:
 	if teleporting or not is_instance_valid(player):
 		return
 
-	if player.dead:
+	if player.dead or player.dashing:
 		return
 
 	teleporting = true

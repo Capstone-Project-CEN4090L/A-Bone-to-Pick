@@ -414,6 +414,8 @@ func die():
 	if dead:
 		return
 	dead = true
+	health = 0
+	set_health(0)
 	
 	var scene_path: String = SaveManager.game_state["last_scene"]
 	if scene_path == "":
@@ -433,6 +435,7 @@ func die():
 	$sfx.play()
 	await get_tree().create_timer(2.0).timeout
 	SceneManager.die_fade(scene_path, checkpoint_id)
+	await get_tree().create_timer(0.9).timeout
 	set_health(max_health)
 	
 func die_fast():
