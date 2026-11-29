@@ -138,7 +138,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("dash") and dashing == false and can_dash and !is_on_floor() and SaveManager.get_player_value("has_dash"):
 		dashing = true
 		skele_hitbox.position = Vector2(-1, 0)
-		skele_hitbox.shape.size = Vector2(30, 10)
+		skele_hitbox.shape.size = Vector2(14.679, 10)
 		if is_airattacking:
 			is_airattacking = false
 			skele_sword.stop()
