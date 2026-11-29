@@ -27,7 +27,7 @@ var is_attacking = false
 @export var low_gravity_multiplier: float = 0.3
 
 # ARMANI'S FIX #1: make fall limit and respawn location adjustable per level instead of hard-coded
-@export var fall_limit_y: float = 2000.0
+@export var fall_limit_y: float = 1500.0
 @export var fall_respawn_position: Vector2 = Vector2(-62, -78)
 
 var gravity_multiplier: float = 1.5
@@ -88,6 +88,9 @@ func _physics_process(delta: float) -> void:
 	if (is_on_floor() == false) and can_jump and coyote_time.is_stopped():
 		coyote_time.start()
 	
+	if Engine.time_scale != 1:
+		invincible = true
+
 	var direction = Input.get_axis("ui_left", "ui_right")
 	
 	# Add the gravity.
