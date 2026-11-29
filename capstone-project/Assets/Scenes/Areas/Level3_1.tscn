@@ -252,7 +252,7 @@ tile_set = SubResource("TileSet_rmg0m")
 
 [node name="Spikes" type="TileMapLayer" parent="tile1_main" unique_id=712100221]
 scale = Vector2(0.99999994, 0.99999994)
-tile_map_data = PackedByteArray("AACSASsAAAAAAAAAAQC4ASsAAAAAAAAAAQCbAfH/AAAAAAAAAQClAfH/AAAAAAAAAQCvAfH/AAAAAAAAAQCSAfr/AAAAAAAAAWC4Afr/AAAAAAAAAVD5/wIAAAAAAAAAAQD6/wIAAAAAAAAAAQD7/wIAAAAAAAAAAQAKAAcAAAAAAAAAAQAJAAcAAAAAAAAAAQAIAAcAAAAAAAAAAQAHAAcAAAAAAAAAAQAGAAcAAAAAAAAAAQAFAAcAAAAAAAAAAQAEAAcAAAAAAAAAAQADAAcAAAAAAAAAAQACAAcAAAAAAAAAAQABAAcAAAAAAAAAAQAAAAcAAAAAAAAAAQD//wcAAAAAAAAAAQD+/wcAAAAAAAAAAQD9/wcAAAAAAAAAAQASAAcAAAAAAAAAAQATAAcAAAAAAAAAAQAUAAcAAAAAAAAAAQAVAAcAAAAAAAAAAQAWAAcAAAAAAAAAAQAXAAcAAAAAAAAAAQAYAAcAAAAAAAAAAQAZAAcAAAAAAAAAAQAaAAcAAAAAAAAAAQAbAAcAAAAAAAAAAQAcAAcAAAAAAAAAAQAdAAcAAAAAAAAAAQAeAAcAAAAAAAAAAQAfAAcAAAAAAAAAAQAgAAcAAAAAAAAAAQA=")
+tile_map_data = PackedByteArray("AAD5/wIAAAAAAAAAAQD6/wIAAAAAAAAAAQD7/wIAAAAAAAAAAQAKAAcAAAAAAAAAAQAJAAcAAAAAAAAAAQAIAAcAAAAAAAAAAQAHAAcAAAAAAAAAAQAGAAcAAAAAAAAAAQAFAAcAAAAAAAAAAQAEAAcAAAAAAAAAAQADAAcAAAAAAAAAAQACAAcAAAAAAAAAAQABAAcAAAAAAAAAAQAAAAcAAAAAAAAAAQD//wcAAAAAAAAAAQD+/wcAAAAAAAAAAQD9/wcAAAAAAAAAAQASAAcAAAAAAAAAAQATAAcAAAAAAAAAAQAUAAcAAAAAAAAAAQAVAAcAAAAAAAAAAQAWAAcAAAAAAAAAAQAXAAcAAAAAAAAAAQAYAAcAAAAAAAAAAQAZAAcAAAAAAAAAAQAaAAcAAAAAAAAAAQAbAAcAAAAAAAAAAQAcAAcAAAAAAAAAAQAdAAcAAAAAAAAAAQAeAAcAAAAAAAAAAQAfAAcAAAAAAAAAAQAgAAcAAAAAAAAAAQA=")
 tile_set = SubResource("TileSet_dtg11")
 
 [node name="Mushrooms" type="TileMapLayer" parent="tile1_main" unique_id=52682380]
@@ -274,43 +274,3 @@ position = Vector2(1207, 11)
 
 [node name="pouncer" parent="." unique_id=2133663499 instance=ExtResource("14_26kra")]
 position = Vector2(526, -350)
-
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39599" to="tile1_main/Spikes/@Area2D@39599" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39600" to="tile1_main/Spikes/@Area2D@39600" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39601" to="tile1_main/Spikes/@Area2D@39601" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39602" to="tile1_main/Spikes/@Area2D@39602" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39603" to="tile1_main/Spikes/@Area2D@39603" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39604" to="tile1_main/Spikes/@Area2D@39604" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39605" to="tile1_main/Spikes/@Area2D@39605" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39606" to="tile1_main/Spikes/@Area2D@39606" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39607" to="tile1_main/Spikes/@Area2D@39607" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39608" to="tile1_main/Spikes/@Area2D@39608" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39609" to="tile1_main/Spikes/@Area2D@39609" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39610" to="tile1_main/Spikes/@Area2D@39610" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39611" to="tile1_main/Spikes/@Area2D@39611" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39612" to="tile1_main/Spikes/@Area2D@39612" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39613" to="tile1_main/Spikes/@Area2D@39613" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39614" to="tile1_main/Spikes/@Area2D@39614" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39615" to="tile1_main/Spikes/@Area2D@39615" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39616" to="tile1_main/Spikes/@Area2D@39616" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39617" to="tile1_main/Spikes/@Area2D@39617" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39618" to="tile1_main/Spikes/@Area2D@39618" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39619" to="tile1_main/Spikes/@Area2D@39619" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39620" to="tile1_main/Spikes/@Area2D@39620" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39621" to="tile1_main/Spikes/@Area2D@39621" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39622" to="tile1_main/Spikes/@Area2D@39622" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39623" to="tile1_main/Spikes/@Area2D@39623" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39624" to="tile1_main/Spikes/@Area2D@39624" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39625" to="tile1_main/Spikes/@Area2D@39625" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39626" to="tile1_main/Spikes/@Area2D@39626" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39627" to="tile1_main/Spikes/@Area2D@39627" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39628" to="tile1_main/Spikes/@Area2D@39628" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39629" to="tile1_main/Spikes/@Area2D@39629" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39630" to="tile1_main/Spikes/@Area2D@39630" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39631" to="tile1_main/Spikes/@Area2D@39631" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39632" to="tile1_main/Spikes/@Area2D@39632" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39633" to="tile1_main/Spikes/@Area2D@39633" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39634" to="tile1_main/Spikes/@Area2D@39634" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39635" to="tile1_main/Spikes/@Area2D@39635" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39636" to="tile1_main/Spikes/@Area2D@39636" method="_on_body_entered"]
-[connection signal="body_entered" from="tile1_main/Spikes/@Area2D@39637" to="tile1_main/Spikes/@Area2D@39637" method="_on_body_entered"]

@@ -13,9 +13,9 @@ var health: int
 @export var start_delay: float = 2.0
 @export var death_delay: float = 1.0
 
-var start_position: Vector2 = Vector2(1110.0, 15.0)
+var start_position: Vector2 = Vector2(1126.0, 43.0)
 var left_point: float = -600.0
-var right_point: float = 1110.0
+var right_point: float = 1126.0
 var direction: int
 var grounded_dash_speed: float = 1400.0
 var roll = -1

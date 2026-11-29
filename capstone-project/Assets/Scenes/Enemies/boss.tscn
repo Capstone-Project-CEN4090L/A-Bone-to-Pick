@@ -109,6 +109,7 @@ collision_layer = 8
 script = ExtResource("1_2f6fd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1323415633]
+z_index = 1
 position = Vector2(-20.285713, -69.428566)
 scale = Vector2(0.99999994, 0.99999994)
 sprite_frames = SubResource("SpriteFrames_biyew")

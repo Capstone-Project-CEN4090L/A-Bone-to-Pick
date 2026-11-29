@@ -19,46 +19,48 @@
 
 [node name="World" type="Node2D" unique_id=870883978]
 
-[node name="TutorialDJ" parent="." unique_id=1355189622 instance=ExtResource("3_13whx")]
+[node name="Levels" type="Node2D" parent="." unique_id=1988946517]
 
-[node name="Level0" parent="." unique_id=784658993 instance=ExtResource("1_ljhjx")]
+[node name="TutorialDJ" parent="Levels" unique_id=1355189622 instance=ExtResource("3_13whx")]
+
+[node name="Level0" parent="Levels" unique_id=784658993 instance=ExtResource("1_ljhjx")]
 position = Vector2(-992, -682)
 
-[node name="Level1_1" parent="." unique_id=1745527148 instance=ExtResource("3_ljhjx")]
+[node name="Level1_1" parent="Levels" unique_id=1745527148 instance=ExtResource("3_ljhjx")]
 position = Vector2(-2728, -1488)
 
-[node name="Level1_2" parent="." unique_id=1014902692 instance=ExtResource("4_13whx")]
+[node name="Level1_2" parent="Levels" unique_id=1014902692 instance=ExtResource("4_13whx")]
 position = Vector2(-4340, -2790)
 
-[node name="Level2_1" parent="." unique_id=1688509363 instance=ExtResource("5_slcgd")]
+[node name="Level2_1" parent="Levels" unique_id=1688509363 instance=ExtResource("5_slcgd")]
 position = Vector2(-9424, -2790)
 
-[node name="Level2_2" parent="." unique_id=955238897 instance=ExtResource("6_slcgd")]
+[node name="Level2_2" parent="Levels" unique_id=955238897 instance=ExtResource("6_slcgd")]
 position = Vector2(-11904, -5456)
 
-[node name="Level2_bonus" parent="." unique_id=1550907945 instance=ExtResource("7_qg88n")]
+[node name="Level2_bonus" parent="Levels" unique_id=1550907945 instance=ExtResource("7_qg88n")]
 position = Vector2(-6882, -5456)
 
-[node name="Level3_1" parent="." unique_id=1637690709 instance=ExtResource("8_kkdlf")]
+[node name="Level3_1" parent="Levels" unique_id=1637690709 instance=ExtResource("8_kkdlf")]
 position = Vector2(1488, -1426)
 
-[node name="Level3_2" parent="." unique_id=1110464671 instance=ExtResource("9_4l5sb")]
+[node name="Level3_2" parent="Levels" unique_id=1110464671 instance=ExtResource("9_4l5sb")]
 position = Vector2(2914, -2480)
 
-[node name="Level4_1" parent="." unique_id=791759880 instance=ExtResource("10_4l5sb")]
+[node name="Level4_1" parent="Levels" unique_id=791759880 instance=ExtResource("10_4l5sb")]
 position = Vector2(4216, -3782)
 
-[node name="Level4_2" parent="." unique_id=1779373469 instance=ExtResource("11_kkfi7")]
+[node name="Level4_2" parent="Levels" unique_id=1779373469 instance=ExtResource("11_kkfi7")]
 position = Vector2(3348, -4650)
 
-[node name="Level4_3" parent="." unique_id=1482140970 instance=ExtResource("12_1klm5")]
+[node name="Level4_3" parent="Levels" unique_id=1482140970 instance=ExtResource("12_1klm5")]
 position = Vector2(3256, -5635)
 
-[node name="LevelA_1" parent="." unique_id=1478182947 instance=ExtResource("13_d14s2")]
+[node name="LevelA_1" parent="Levels" unique_id=1478182947 instance=ExtResource("13_d14s2")]
 position = Vector2(-1426, -3286)
 
 [node name="Player" parent="." unique_id=1833664872 instance=ExtResource("16_uvc3f")]
-position = Vector2(177, -15)
+position = Vector2(169, -16)
 normal_knockback = 150.0
 upgraded_knockback = 300.0
 normal_gravity_multiplier = 1.5
