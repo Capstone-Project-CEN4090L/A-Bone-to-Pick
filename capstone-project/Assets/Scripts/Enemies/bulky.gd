@@ -143,7 +143,9 @@ func take_damage(
 	knockback_amount: float = 150.0
 ):
 	health -= amount
-	
+	sprite.modulate = Color(1, 0, 0)
+	var tween = create_tween()
+	tween.tween_property(sprite, "modulate", Color(1, 1, 1), 0.2)
 	print("Enemy Health: ", health)
 	
 	if hit_direction != Vector2.ZERO:

@@ -6,7 +6,6 @@ enum TeleportType {
 }
 
 @export var teleport_type: TeleportType = TeleportType.SAME_WORLD
-
 @export var destination_spawn_id: String = ""
 
 @export_file("*.tscn") var destination_scene: String = ""
@@ -48,7 +47,7 @@ func teleport() -> void:
 	if teleporting or not is_instance_valid(player):
 		return
 
-	if player.dead:
+	if player.dead or player.dashing:
 		return
 
 	teleporting = true

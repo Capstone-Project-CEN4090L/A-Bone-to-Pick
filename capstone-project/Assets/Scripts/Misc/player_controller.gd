@@ -15,7 +15,6 @@ var invincible = false
 var being_knocked_back = false
 var being_SUPER_knocked_back = false
 var knockback_direction = 0
-var invincibility_timer = 1.0
 var flash_timer = 0.05
 const SPEED = 350.0
 const JUMP_VELOCITY = -490.0
@@ -28,7 +27,7 @@ var is_attacking = false
 @export var low_gravity_multiplier: float = 0.3
 
 # ARMANI'S FIX #1: make fall limit and respawn location adjustable per level instead of hard-coded
-@export var fall_limit_y: float = 9000.0
+@export var fall_limit_y: float = 1500.0
 @export var fall_respawn_position: Vector2 = Vector2(-62, -78)
 
 var gravity_multiplier: float = 1.5
@@ -48,7 +47,8 @@ var fallsfx = preload("res://Assets/Sounds/fall.mp3")
 var bgmusic = preload("res://Assets/Sounds/stillalive.mp3")
 var boostsfx = preload("res://Assets/Sounds/boost.mp3")
 var getupsfx = preload("res://Assets/Sounds/getup.mp3")
-var deadsfx = preload("res://Assets/Sounds/fart.mp3")
+var deadsfx = preload("res://Assets/Sounds/dead.mp3")
+var hurtsfx = preload("res://Assets/Sounds/hurt.mp3")
 
 # Player character is named "skele"
 @onready var skele: AnimatedSprite2D = $AgentAnimator/AnimatedSprite2D
@@ -71,8 +71,8 @@ func _ready() -> void:
 		health = max_health
 	
 	var spawn_id: String = SceneManager.pending_spawn_id
-	if spawn_id == SaveManager.DEBUG_CHECKPOINT_ID:
-		global_position = SaveManager.get_debug_position()
+	if spawn_id == SaveManager.POSITION_CHECKPOINT_ID:
+		global_position = SaveManager.get_checkpoint_position()
 	elif spawn_id != "":
 		for point in get_tree().get_nodes_in_group("spawn_points"):
 			if point.get_spawn_id() == spawn_id:
@@ -88,6 +88,9 @@ func _physics_process(delta: float) -> void:
 	if (is_on_floor() == false) and can_jump and coyote_time.is_stopped():
 		coyote_time.start()
 	
+	if Engine.time_scale != 1:
+		invincible = true
+
 	var direction = Input.get_axis("ui_left", "ui_right")
 	
 	# Add the gravity.
@@ -138,7 +141,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("dash") and dashing == false and can_dash and !is_on_floor() and SaveManager.get_player_value("has_dash"):
 		dashing = true
 		skele_hitbox.position = Vector2(-1, 0)
-		skele_hitbox.shape.size = Vector2(30, 10)
+		skele_hitbox.shape.size = Vector2(14.679, 10)
 		if is_airattacking:
 			is_airattacking = false
 			skele_sword.stop()
@@ -161,20 +164,11 @@ func _physics_process(delta: float) -> void:
 			dashing = false
 			skele_hitbox.position = Vector2(-1, 9.758)
 			skele_hitbox.shape.size = Vector2(14.679, 28.463)
-	
-	# Called when player falls off map, respawns at a set location
-	#if (position.y >= 1000):
-		#velocity = Vector2.ZERO
-		#$fall.stream = fallsfx
-		#$fall.play()
-		#skele.play("fall")
-		#position = Vector2(200, -700)
-		# position = Vector2(-62, -78)
+
 		
 	# ARMANI'S FIX #1
 	if global_position.y >= fall_limit_y:
-		global_position = fall_respawn_position
-		velocity = Vector2.ZERO
+		die_fast()
 		
 	# Player loses control when "fall"ing, so movement functions are disabled.
 	# Functions such as gravity continue to work (below).
@@ -385,6 +379,8 @@ func take_damage(amount: int = 1, hitdirection: int = 0, bosshit: bool = false) 
 		die()
 		invincible = false
 	else:
+		$fall.stream = hurtsfx
+		$fall.play()
 		knockback_direction = hitdirection
 		if bosshit:
 			being_SUPER_knocked_back = true
@@ -418,11 +414,21 @@ func heal(amount: int) -> void:
 	print("Player Health: ", health)
 
 func die():
+	if dead:
+		return
+	dead = true
+	health = 0
+	set_health(0)
+	
+	var scene_path: String = SaveManager.game_state["last_scene"]
+	if scene_path == "":
+		scene_path = get_tree().current_scene.scene_file_path
+	var checkpoint_id: String = SaveManager.game_state["last_checkpoint"]
+
 	skele_sword.stop()
 	skele_hitbox.position = Vector2(-1, 9.758)
 	skele_hitbox.shape.size = Vector2(14.679, 28.463)
 	print("Player died")
-	dead = true
 	$CollisionShape2D.disabled = true
 	set_physics_process(false)
 	velocity.x = 0
@@ -431,15 +437,33 @@ func die():
 	$sfx.stream = deadsfx
 	$sfx.play()
 	await get_tree().create_timer(2.0).timeout
+	SceneManager.die_fade(scene_path, checkpoint_id)
+	await get_tree().create_timer(0.9).timeout
 	set_health(max_health)
 	
+func die_fast():
+	if dead:
+		return
+	dead = true
+	skele_hitbox.position = Vector2(-1, 9.758)
+	skele_hitbox.shape.size = Vector2(14.679, 28.463)
+	print("Player died")
+	velocity.x = 0
+	skele_sword.stop()
+	set_process_input(false)
 	var scene_path: String = SaveManager.game_state["last_scene"]
 	if scene_path == "":
 		scene_path = get_tree().current_scene.scene_file_path
-	SceneManager.go_to(scene_path, SaveManager.game_state["last_checkpoint"])
+	var checkpoint_id: String = SaveManager.game_state["last_checkpoint"]
+	set_health(max_health)
+	SceneManager.die_fade(scene_path, checkpoint_id)
+	$fall.stream = fallsfx
+	$fall.play()
+	
 	
 func flash() -> void:
 	var timer = 0.0
+	var invincibility_timer = SaveManager.get_player_value("invincibility")
 	while timer < invincibility_timer:
 		skele.visible = !skele.visible
 		await get_tree().create_timer(flash_timer).timeout
@@ -493,12 +517,6 @@ func _on_airsword_area_entered(area: Node2D) -> void:
 		can_airattack = true
 		can_dash = true
 		can_doublejump = true
-
-@warning_ignore("unused_parameter")
-func _unhandled_input(event: InputEvent) ->void:
-	if Input.is_action_just_pressed("reset"):
-		SaveManager.new_game()
-		get_tree().reload_current_scene()
 
 
 func _on_coyote_time_timeout():
