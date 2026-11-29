@@ -65,7 +65,9 @@ func take_damage(
 ):
 	if not invincible:
 		health -= amount
-		
+		animated_sprite.modulate = Color(1, 0, 0)
+		var tween = create_tween()
+		tween.tween_property(animated_sprite, "modulate", Color(1, 1, 1), 0.2)
 		print("Flying Enemy Health: ", health)
 		
 		if health <= 0:

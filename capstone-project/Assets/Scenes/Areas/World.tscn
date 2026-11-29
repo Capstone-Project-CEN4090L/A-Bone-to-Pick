@@ -60,7 +60,7 @@ position = Vector2(3256, -5635)
 position = Vector2(-1426, -3286)
 
 [node name="Player" parent="." unique_id=1833664872 instance=ExtResource("16_uvc3f")]
-position = Vector2(169, -16)
+position = Vector2(-10928, -6220)
 normal_knockback = 150.0
 upgraded_knockback = 300.0
 normal_gravity_multiplier = 1.5

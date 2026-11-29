@@ -161,15 +161,7 @@ func _physics_process(delta: float) -> void:
 			dashing = false
 			skele_hitbox.position = Vector2(-1, 9.758)
 			skele_hitbox.shape.size = Vector2(14.679, 28.463)
-	
-	# Called when player falls off map, respawns at a set location
-	#if (position.y >= 1000):
-		#velocity = Vector2.ZERO
-		#$fall.stream = fallsfx
-		#$fall.play()
-		#skele.play("fall")
-		#position = Vector2(200, -700)
-		# position = Vector2(-62, -78)
+
 		
 	# ARMANI'S FIX #1
 	if global_position.y >= fall_limit_y:
@@ -519,12 +511,6 @@ func _on_airsword_area_entered(area: Node2D) -> void:
 		can_airattack = true
 		can_dash = true
 		can_doublejump = true
-
-@warning_ignore("unused_parameter")
-func _unhandled_input(event: InputEvent) ->void:
-	if Input.is_action_just_pressed("reset"):
-		SaveManager.new_game()
-		get_tree().reload_current_scene()
 
 
 func _on_coyote_time_timeout():
