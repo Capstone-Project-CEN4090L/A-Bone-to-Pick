@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://smkqub71176o"]
 
 [ext_resource type="Script" uid="uid://cr3a0n1o1re4g" path="res://Assets/Scripts/Powerups/low_gravity_pickup.gd" id="1_htugt"]
-[ext_resource type="Texture2D" uid="uid://buv68k34oldre" path="res://Assets/Sprites/powerups/low_gravity_powerup.png" id="2_htugt"]
+[ext_resource type="Texture2D" uid="uid://dbs8lxb5uogpl" path="res://Assets/Sprites/powerups/lowgravityicon.png" id="2_htugt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1iifl"]
 size = Vector2(64, 62)

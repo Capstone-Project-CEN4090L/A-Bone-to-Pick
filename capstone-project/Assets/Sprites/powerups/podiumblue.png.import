@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://buv68k34oldre"
-path="res://.godot/imported/low_gravity_powerup.png-225bd0101ed018fad3d20334eb3b5801.ctex"
+uid="uid://dp5btkppm2i2b"
+path="res://.godot/imported/podiumblue.png-873fcf298f27e292a23c8439b1678563.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/powerups/low_gravity_powerup.png"
-dest_files=["res://.godot/imported/low_gravity_powerup.png-225bd0101ed018fad3d20334eb3b5801.ctex"]
+source_file="res://Assets/Sprites/powerups/podiumblue.png"
+dest_files=["res://.godot/imported/podiumblue.png-873fcf298f27e292a23c8439b1678563.ctex"]
 
 [params]
 

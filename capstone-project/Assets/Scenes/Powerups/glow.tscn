@@ -1,9 +1,22 @@
 [gd_scene format=3 uid="uid://churpmrswdoba"]
 
 [ext_resource type="Texture2D" uid="uid://dmmtakmdma68j" path="res://Assets/Sprites/powerups/glow.png" id="1_qsx0j"]
+[ext_resource type="Script" uid="uid://1svghiks14g4" path="res://Assets/Scripts/Powerups/glow.gd" id="1_ruxkr"]
 
-[node name="Glow" type="StaticBody2D" unique_id=897086753]
+[sub_resource type="CircleShape2D" id="CircleShape2D_biyew"]
+radius = 37.01351
+
+[node name="Glow" type="Area2D" unique_id=1985093670]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_ruxkr")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1202974683]
 z_index = -1
 texture = ExtResource("1_qsx0j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=448990386]
+position = Vector2(-3, 0)
+shape = SubResource("CircleShape2D_biyew")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

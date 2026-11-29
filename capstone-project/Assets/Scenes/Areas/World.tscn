@@ -64,15 +64,6 @@ position = Vector2(3286, -5642)
 [node name="LevelA_1" parent="Levels" unique_id=1478182947 instance=ExtResource("13_d14s2")]
 position = Vector2(-1426, -3286)
 
-[node name="Player" parent="." unique_id=1833664872 instance=ExtResource("16_uvc3f")]
-position = Vector2(143, -15)
-normal_knockback = 150.0
-upgraded_knockback = 300.0
-normal_gravity_multiplier = 1.5
-low_gravity_multiplier = 0.3
-fall_limit_y = 1500.0
-fall_respawn_position = Vector2(-62, -78)
-
 [node name="Teleporters" type="Node2D" parent="." unique_id=1283475550]
 
 [node name="Dash_Teleporter" parent="Teleporters" unique_id=349261333 instance=ExtResource("14_2vqwk")]
@@ -142,9 +133,18 @@ texture = ExtResource("20_f3okw")
 
 [node name="Layer5" type="Parallax2D" parent="Background" unique_id=203056525]
 z_index = 2
-scale = Vector2(0.6423471, 0.6423471)
+scale = Vector2(0.835, 0.835)
 scroll_scale = Vector2(0, 0)
-scroll_offset = Vector2(576, 320)
+scroll_offset = Vector2(649, 365)
 
 [node name="Sprite2D" type="Sprite2D" parent="Background/Layer5" unique_id=394561078]
 texture = ExtResource("21_y23w7")
+
+[node name="Player" parent="." unique_id=1833664872 instance=ExtResource("16_uvc3f")]
+position = Vector2(143, -15)
+normal_knockback = 150.0
+upgraded_knockback = 300.0
+normal_gravity_multiplier = 1.5
+low_gravity_multiplier = 0.3
+fall_limit_y = 1500.0
+fall_respawn_position = Vector2(-62, -78)

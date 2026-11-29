@@ -1,15 +1,15 @@
-[gd_scene format=3 uid="uid://c7ppaga7qfpij"]
+[gd_scene format=3 uid="uid://dbs3rqftxxwws"]
 
-[ext_resource type="Texture2D" uid="uid://org1jjla8ilo" path="res://Assets/Sprites/powerups/podium.png" id="1_j8vvw"]
+[ext_resource type="Texture2D" uid="uid://cnx4ba6b1k7bg" path="res://Assets/Sprites/powerups/podiumpurple.png" id="1_jw74r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_biyew"]
 size = Vector2(144, 84)
 
-[node name="Podium" type="StaticBody2D" unique_id=1179382950]
+[node name="PurplePodium" type="StaticBody2D" unique_id=1179382950]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2108082140]
 position = Vector2(0, 35)
 shape = SubResource("RectangleShape2D_biyew")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1759918702]
-texture = ExtResource("1_j8vvw")
+texture = ExtResource("1_jw74r")

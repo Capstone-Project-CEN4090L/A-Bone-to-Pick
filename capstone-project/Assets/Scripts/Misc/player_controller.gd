@@ -186,14 +186,12 @@ func _physics_process(delta: float) -> void:
 	else:
 		if direction > 0:
 			skele.flip_h = false
-			muzzle.position.x = 18.0
-			muzzle.rotation_degrees = 0
+			sword.position.x = 11.0
 			sword.scale.x = 1
 		elif direction < 0:
 			skele.flip_h = true
-			muzzle.position.x = -18.0
-			muzzle.rotation_degrees = 180
-			sword.scale.x = -1
+			sword.position.x = -11.0
+			sword.scale.x = -1.0
 		if is_on_floor():
 			if is_attacking:
 				#move character a little forward
@@ -246,28 +244,6 @@ func _physics_process(delta: float) -> void:
 			elif !Input.is_action_pressed("ui_left") and !Input.is_action_pressed("ui_right"):
 				velocity.x = lerp(velocity.x, 0.0, 0.1)
 				
-		# FOR TESTING EXCLUSIVELY! Should not remain in final build!
-		if Input.is_action_just_pressed("debug_unlock_dash"):
-			if SaveManager.get_player_value("has_dash"):
-				SaveManager.set_player_value("has_dash", false)
-				print("Dash disabled")
-			else:
-				SaveManager.set_player_value("has_dash", true)
-				print("Dash enabled")
-		if Input.is_action_just_pressed("debug_unlock_air_attack"):
-			if SaveManager.get_player_value("has_air_attack"):
-				SaveManager.set_player_value("has_air_attack", false)
-				print("Air Attack disabled")
-			else:
-				SaveManager.set_player_value("has_air_attack", true)
-				print("Air Attack enabled")
-		if Input.is_action_just_pressed("debug_unlock_double_jump"):
-			if SaveManager.get_player_value("has_double_jump"):
-				SaveManager.set_player_value("has_double_jump", false)
-				print("Double Jump disabled")
-			else:
-				SaveManager.set_player_value("has_double_jump", true)
-				print("Double Jump enabled")
 
 	move_and_slide()
 	
