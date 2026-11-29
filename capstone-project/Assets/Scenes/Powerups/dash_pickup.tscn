@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://8uch6nll4s52" path="res://Assets/Scripts/Powerups/dash_pickup.gd" id="1_on3x7"]
 [ext_resource type="Texture2D" uid="uid://1mc82wpclrtj" path="res://Assets/Sprites/powerups/dash_upgrade.png" id="2_modnu"]
+[ext_resource type="Texture2D" uid="uid://dmmtakmdma68j" path="res://Assets/Sprites/powerups/glow.png" id="2_xtmrp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_biyew"]
 size = Vector2(140, 128)
@@ -12,6 +13,9 @@ scale = Vector2(0.5, 0.5)
 collision_layer = 4
 collision_mask = 4
 script = ExtResource("1_on3x7")
+
+[node name="Glow" type="Sprite2D" parent="." unique_id=1286683727]
+texture = ExtResource("2_xtmrp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=181139592]
 texture = ExtResource("2_modnu")

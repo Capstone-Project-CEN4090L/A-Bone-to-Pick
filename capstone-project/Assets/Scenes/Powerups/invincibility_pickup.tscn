@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckymsi5pmqy6o" path="res://Assets/Scripts/Powerups/invincibility_pickup.gd" id="1_kkfkq"]
 [ext_resource type="Texture2D" uid="uid://du01nlsdhxu6o" path="res://Assets/Sprites/powerups/invincibility_powerup.png" id="1_slww4"]
+[ext_resource type="Texture2D" uid="uid://dmmtakmdma68j" path="res://Assets/Sprites/powerups/glow.png" id="2_kqwum"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_te6hp"]
 size = Vector2(80, 74)
@@ -11,11 +12,17 @@ collision_layer = 0
 collision_mask = 4
 script = ExtResource("1_kkfkq")
 
+[node name="Glow" type="Sprite2D" parent="." unique_id=1901572589]
+position = Vector2(2.9999998, -10)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_kqwum")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=668310059]
 scale = Vector2(0.65, 0.65)
 texture = ExtResource("1_slww4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1891576473]
+visible = false
 position = Vector2(-1, -7)
 shape = SubResource("RectangleShape2D_te6hp")
 

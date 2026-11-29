@@ -25,6 +25,55 @@
 
 [node name="World" type="Node2D" unique_id=870883978]
 
+[node name="Background" type="Node2D" parent="." unique_id=1413172208]
+
+[node name="Layer1" type="Parallax2D" parent="Background" unique_id=880099921]
+z_index = -5
+scale = Vector2(0.94759524, 0.94759524)
+scroll_scale = Vector2(0.2, 0.2)
+scroll_offset = Vector2(-786, -3285)
+repeat_size = Vector2(3840, 2160)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Layer1" unique_id=1337498476]
+texture = ExtResource("17_8rsn7")
+
+[node name="Layer2" type="Parallax2D" parent="Background" unique_id=687471941]
+z_index = -4
+scroll_scale = Vector2(0.3, 0.3)
+scroll_offset = Vector2(-1873, -2082)
+repeat_size = Vector2(3840, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Layer2" unique_id=1120045811]
+texture = ExtResource("18_7qf85")
+
+[node name="Layer3" type="Parallax2D" parent="Background" unique_id=525774783]
+z_index = -3
+scroll_scale = Vector2(0.4, 0.4)
+scroll_offset = Vector2(-2305, -2936)
+repeat_size = Vector2(3840, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Layer3" unique_id=1084480870]
+position = Vector2(421, 31)
+texture = ExtResource("19_ie2wu")
+
+[node name="Layer4" type="Parallax2D" parent="Background" unique_id=5836108]
+z_index = -2
+scroll_scale = Vector2(0.25, 0.25)
+scroll_offset = Vector2(-1849, 743)
+repeat_size = Vector2(3840, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Layer4" unique_id=1155463679]
+texture = ExtResource("20_f3okw")
+
+[node name="Layer5" type="Parallax2D" parent="Background" unique_id=203056525]
+z_index = 2
+scale = Vector2(0.835, 0.835)
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(649, 365)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Layer5" unique_id=394561078]
+texture = ExtResource("21_y23w7")
+
 [node name="Levels" type="Node2D" parent="." unique_id=1988946517]
 
 [node name="TutorialDJ" parent="Levels" unique_id=1355189622 instance=ExtResource("3_13whx")]
@@ -68,7 +117,7 @@ position = Vector2(-1426, -3286)
 [node name="Teleporters" type="Node2D" parent="." unique_id=1283475550]
 
 [node name="Dash_Teleporter" parent="Teleporters" unique_id=349261333 instance=ExtResource("14_2vqwk")]
-position = Vector2(615, -6450)
+position = Vector2(643, -6466)
 scale = Vector2(3, 3)
 destination_spawn_id = "dash"
 
@@ -91,56 +140,6 @@ destination_spawn_id = "air"
 [node name="Air_Attack_Receiver" parent="Teleporters" unique_id=1966443609 instance=ExtResource("15_uvc3f")]
 position = Vector2(-1336, -945)
 spawn_id = "air"
-
-[node name="Background" type="Node2D" parent="." unique_id=1413172208]
-
-[node name="Layer1" type="Parallax2D" parent="Background" unique_id=880099921]
-z_index = -5
-scale = Vector2(0.94759524, 0.94759524)
-scroll_scale = Vector2(0.2, 0.2)
-scroll_offset = Vector2(-786, -3285)
-repeat_size = Vector2(3840, 2160)
-
-[node name="Sprite2D" type="Sprite2D" parent="Background/Layer1" unique_id=1337498476]
-texture = ExtResource("17_8rsn7")
-
-[node name="Layer2" type="Parallax2D" parent="Background" unique_id=687471941]
-z_index = -4
-scroll_scale = Vector2(0.3, 0.3)
-scroll_offset = Vector2(-1873, -2082)
-repeat_size = Vector2(3840, 0)
-
-[node name="Sprite2D" type="Sprite2D" parent="Background/Layer2" unique_id=1120045811]
-texture = ExtResource("18_7qf85")
-
-[node name="Layer3" type="Parallax2D" parent="Background" unique_id=525774783]
-z_index = -3
-scroll_scale = Vector2(0.4, 0.4)
-scroll_offset = Vector2(-2305, -2936)
-repeat_size = Vector2(3840, 0)
-
-[node name="Sprite2D" type="Sprite2D" parent="Background/Layer3" unique_id=1084480870]
-position = Vector2(421, 31)
-texture = ExtResource("19_ie2wu")
-
-[node name="Layer4" type="Parallax2D" parent="Background" unique_id=5836108]
-z_index = -2
-scroll_scale = Vector2(0.25, 0.25)
-scroll_offset = Vector2(-1849, 743)
-repeat_size = Vector2(3840, 0)
-
-[node name="Sprite2D" type="Sprite2D" parent="Background/Layer4" unique_id=1155463679]
-texture = ExtResource("20_f3okw")
-
-[node name="Layer5" type="Parallax2D" parent="Background" unique_id=203056525]
-visible = false
-z_index = 2
-scale = Vector2(0.835, 0.835)
-scroll_scale = Vector2(0, 0)
-scroll_offset = Vector2(649, 365)
-
-[node name="Sprite2D" type="Sprite2D" parent="Background/Layer5" unique_id=394561078]
-texture = ExtResource("21_y23w7")
 
 [node name="Player" parent="." unique_id=1833664872 instance=ExtResource("16_uvc3f")]
 position = Vector2(250, -15)
