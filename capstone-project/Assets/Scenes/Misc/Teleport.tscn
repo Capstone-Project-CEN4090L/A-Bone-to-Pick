@@ -1,7 +1,22 @@
 [gd_scene format=3 uid="uid://qiab6c5cvjws"]
 
 [ext_resource type="Script" uid="uid://npvbw0i28elv" path="res://Assets/Scripts/Misc/teleport.gd" id="1_af6ao"]
-[ext_resource type="Texture2D" uid="uid://dgh4ns25ve8ha" path="res://icon.svg" id="2_af6ao"]
+[ext_resource type="Texture2D" uid="uid://ckb1l88twriya" path="res://Assets/Sprites/teleport/tp1.png" id="2_kq4mj"]
+[ext_resource type="Texture2D" uid="uid://cs3g4utw4extx" path="res://Assets/Sprites/teleport/tp2.png" id="3_li2f3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1iifl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_kq4mj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_li2f3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xs66f"]
 
@@ -9,10 +24,11 @@
 collision_mask = 5
 script = ExtResource("1_af6ao")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=288001837]
-position = Vector2(-4.7683716e-07, -2)
-scale = Vector2(0.14648439, 0.14062501)
-texture = ExtResource("2_af6ao")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=591221093]
+sprite_frames = SubResource("SpriteFrames_1iifl")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.9283895
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=243345464]
 position = Vector2(0, -2)

@@ -223,3 +223,11 @@ position = Vector2(1829, 935)
 [node name="HealthPickup" parent="." unique_id=1307667603 instance=ExtResource("6_m1hyg")]
 position = Vector2(3011, 487)
 area = "blue"
+
+[node name="Label" type="Label" parent="." unique_id=462464297]
+offset_left = -291.91855
+offset_top = 19.18341
+offset_right = -54.91855
+offset_bottom = 42.18341
+text = "Esc > Controls to view Controls
+Refer to as you unlock abilities"
