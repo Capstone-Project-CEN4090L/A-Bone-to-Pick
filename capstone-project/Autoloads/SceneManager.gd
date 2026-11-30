@@ -1,9 +1,13 @@
 extends Node
 
 @onready var black_screen: ColorRect = $FadeLayer/BlackScreen
+@onready var world_music: AudioStreamPlayer = $WorldMusic
 
 var pending_spawn_id: String = ""
 
+func _ready() -> void:
+	await get_tree().create_timer(2.0).timeout
+	$TitleMusic.play()
 
 func go_to(path: String, spawn_id: String = "") -> bool:
 	pending_spawn_id = spawn_id
@@ -13,6 +17,8 @@ func go_to(path: String, spawn_id: String = "") -> bool:
 	if error != OK:
 		push_error("Could not load scene: " + path)
 		return false
+	if path == "res://Assets/Scenes/Areas/World.tscn" and not world_music.playing:
+		play_music()
 
 	await get_tree().scene_changed
 	return true
@@ -33,3 +39,19 @@ func die_fade(path: String = "", spawn_id: String = "") -> void:
 	tween = create_tween()
 	tween.tween_property(black_screen, "color:a", 0.0, 1.0)
 	await tween.finished
+	
+func play_music() -> void:
+		print("Playing music")
+		await get_tree().create_timer(0.2).timeout
+		$LeadIn.play()
+		var audio_tween := create_tween()
+		audio_tween.tween_method(func(linear_val: float) -> void:
+			$LeadIn.volume_db = linear_to_db(linear_val), db_to_linear(-30), db_to_linear(-15), 0.6)
+		await get_tree().create_timer(0.1).timeout
+		audio_tween.tween_method(func(linear_val: float) -> void:
+			$TitleMusic.volume_db = linear_to_db(linear_val), db_to_linear(-15), db_to_linear(-80.0), 0.3)
+		await get_tree().create_timer(0.57).timeout
+		world_music.play()
+		await get_tree().create_timer(0.1).timeout
+		$LeadIn.stop()
+	

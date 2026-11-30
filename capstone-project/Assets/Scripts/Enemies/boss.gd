@@ -1,9 +1,8 @@
 extends CharacterBody2D
 
-@export var max_health: int = 30
+@export var max_health: int = 240
 var health: int
 
-@export var move_speed: float = 150.0
 @export var patrol_distance: float = 1600.0
 @export var contact_damage: int = 2
 @export var spike_cooldown: float = 0.2
@@ -17,7 +16,7 @@ var start_position: Vector2 = Vector2(1126.0, 43.0)
 var left_point: float = -600.0
 var right_point: float = 1126.0
 var direction: int
-var grounded_dash_speed: float = 1400.0
+var grounded_dash_speed: float = 1300.0
 var roll = -1
 var attack_cooldown: float = 2.0
 var dashes_remaining: int = 0
@@ -121,11 +120,19 @@ func take_damage(
 	health -= amount
 	sprite.modulate = Color(1, 0, 0)
 	var tween = create_tween()
-	tween.tween_property(sprite, "modulate", Color(1, 1, 1), 0.2)
+	if health > 80:
+		tween.tween_property(sprite, "modulate", Color(1, 1, 1), 0.2)
+	else:
+		tween.tween_property(sprite, "modulate", Color(1.0, 0.649, 0.594, 1.0), 0.2)
 	
 	if health <= 0:
 		die()
 		return
+		
+	if health == 80 or health == 75:
+		sprite.modulate = Color(1.0, 0.649, 0.594, 1.0)
+		attack_cooldown = attack_cooldown / 1.5
+		grounded_dash_speed = grounded_dash_speed + 300
 
 	print("Boss Health: ", health)
 	
