@@ -18,7 +18,9 @@ func _ready() -> void:
 	UILayer.set_gameplay_ui(false)
 	title.modulate.a = 0
 	menu.modulate.a = 0
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(1.0).timeout
+	$match.play()
+	await get_tree().create_timer(1.0).timeout
 	black_screen.modulate.a = 0
 	animation.play("title")
 	$whoosh.play()
@@ -40,6 +42,7 @@ func _ready() -> void:
 	
 
 func _on_new_game_button_pressed() -> void:
+	$stone.play()
 	new_game_button.disabled = true
 	resume_game_button.disabled = true
 	options_button.disabled = true
@@ -53,6 +56,7 @@ func _on_new_game_button_pressed() -> void:
 
 
 func _on_resume_game_button_pressed() -> void:
+	$stone.play()
 	new_game_button.disabled = true
 	resume_game_button.disabled = true
 	options_button.disabled = true
@@ -70,9 +74,15 @@ func _on_resume_game_button_pressed() -> void:
 	SceneManager.die_fade(scene_path, SaveManager.game_state["last_checkpoint"])
 	
 func _on_options_button_pressed() -> void:
+	$stone.play()
 	pass
 	
 func _on_quit_button_pressed() -> void:
+	$stone.play()
+	new_game_button.disabled = true
+	resume_game_button.disabled = true
+	options_button.disabled = true
+	quit_button.disabled = true
 	var audio_tween := create_tween()
 	audio_tween.tween_method(func(linear_val: float) -> void:
 		$crackle.volume_db = linear_to_db(linear_val), db_to_linear(0), db_to_linear(-80.0), 2.0)

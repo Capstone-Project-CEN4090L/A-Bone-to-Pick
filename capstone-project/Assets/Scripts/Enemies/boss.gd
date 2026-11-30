@@ -299,7 +299,7 @@ func die() -> void:
 		return
 		
 	$sfx.stream = deadsfx
-	$sfx.volume_db = -2.0
+	$sfx.volume_db = -10.0
 	$sfx.play()
 	music.stop()
 	Engine.time_scale = 0.25

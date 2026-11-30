@@ -146,7 +146,7 @@ volume_db = 5.0
 
 [node name="BossMusic" type="AudioStreamPlayer" parent="." unique_id=2115892523]
 stream = ExtResource("5_jcdpe")
-volume_db = -20.0
+volume_db = -30.0
 autoplay = true
 
 [connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]
