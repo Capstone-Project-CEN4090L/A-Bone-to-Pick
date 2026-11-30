@@ -41,17 +41,25 @@ func die_fade(path: String = "", spawn_id: String = "") -> void:
 	await tween.finished
 	
 func play_music() -> void:
-		print("Playing music")
-		await get_tree().create_timer(0.2).timeout
-		$LeadIn.play()
-		var audio_tween := create_tween()
-		audio_tween.tween_method(func(linear_val: float) -> void:
-			$LeadIn.volume_db = linear_to_db(linear_val), db_to_linear(-30), db_to_linear(-15), 0.6)
-		await get_tree().create_timer(0.1).timeout
-		audio_tween.tween_method(func(linear_val: float) -> void:
-			$TitleMusic.volume_db = linear_to_db(linear_val), db_to_linear(-15), db_to_linear(-80.0), 0.3)
-		await get_tree().create_timer(0.57).timeout
-		world_music.play()
-		await get_tree().create_timer(0.1).timeout
-		$LeadIn.stop()
+	print("Playing music")
+	await get_tree().create_timer(0.2).timeout
+	$LeadIn.play()
+	var audio_tween := create_tween()
+	audio_tween.tween_method(func(linear_val: float) -> void:
+		$LeadIn.volume_db = linear_to_db(linear_val), db_to_linear(-30), db_to_linear(-15), 0.6)
+	await get_tree().create_timer(0.1).timeout
+	audio_tween.tween_method(func(linear_val: float) -> void:
+		$TitleMusic.volume_db = linear_to_db(linear_val), db_to_linear(-15), db_to_linear(-80.0), 0.3)
+	await get_tree().create_timer(0.57).timeout
+	$TitleMusic.stop()
+	world_music.play()
+	await get_tree().create_timer(0.1).timeout
+	$LeadIn.stop()
+
+func stop_music() -> void:
+	$TitleMusic.stop()
+	world_music.stop()
+	await get_tree().create_timer(2.0).timeout
+	$TitleMusic.volume_db = -20
+	$TitleMusic.play()
 	

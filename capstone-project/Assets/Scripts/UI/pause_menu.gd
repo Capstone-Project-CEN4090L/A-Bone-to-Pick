@@ -25,6 +25,7 @@ func _ready():
 
 func quit_to_menu():
 	close_menu()
+	SceneManager.stop_music()
 	SceneManager.go_to("res://Assets/Scenes/UI/main_menu.tscn")
 
 
