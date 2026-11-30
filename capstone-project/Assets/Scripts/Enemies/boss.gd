@@ -35,9 +35,11 @@ var dash_hitbox_y: float = 150.0
 var dead_collision: Vector2 = Vector2(65.0, 153.0)
 var dead: bool = false
 
-var jumpsfx = preload("res://Assets/Sounds/bossjump.mp3")
-var dashsfx = preload("res://Assets/Sounds/bossdash.mp3")
-var deadsfx = preload("res://Assets/Sounds/bossdeath.mp3")
+var jumpsfx = preload("res://Assets/Sounds/boss/bossjump.mp3")
+var dashsfx = preload("res://Assets/Sounds/boss/bossdash.mp3")
+var deadsfx = preload("res://Assets/Sounds/boss/bossdeath.mp3")
+var chargesfx = preload("res://Assets/Sounds/boss/bosscharge.mp3")
+var grounddashsfx = preload("res://Assets/Sounds/boss/bossgrounddash.mp3")
 
 @onready var collision: CollisionShape2D = $CollisionShape2D
 @onready var attack_area: Area2D = $AttackArea
@@ -157,12 +159,16 @@ func dash(dashcount: int):
 		return
 
 	sprite.play("boss_crouch")
-	await get_tree().create_timer(0.5, false).timeout
+	$sfx.stream = chargesfx
+	$sfx.play()
+	await get_tree().create_timer(0.8, false).timeout
 	
 	if dead:
 		return
 
 	sprite.play("boss_dash")
+	$sfx2.stream = grounddashsfx
+	$sfx2.play()
 	collision.shape.size = Vector2(dash_hitbox_x, dash_hitbox_y)
 	if sprite.flip_h:
 		global_position.x = left_point
@@ -182,7 +188,6 @@ func update_dash_state() -> void:
 	
 	if (global_position.x - target_x) * direction < 0.0 and !dead:
 		return
-	
 	print("Turning!")
 	
 	dashes_remaining -= 1
@@ -202,7 +207,8 @@ func update_dash_state() -> void:
 			while roll == 1:
 				roll = randi_range(1, 3)
 		return
-	
+	$sfx2.stream = grounddashsfx
+	$sfx2.play()
 	direction *= -1
 	sprite.flip_h = direction > 0
 
@@ -227,8 +233,8 @@ func jump() -> void:
 	await get_tree().create_timer(0.6, false).timeout
 	if dead:
 		return
-	$sfx.stream = dashsfx
-	$sfx.play()
+	$sfx2.stream = dashsfx
+	$sfx2.play()
 	air_dash_attack.disabled = false
 	dashing = true
 	velocity.y = 0
@@ -254,7 +260,7 @@ func jump() -> void:
 	
 	if dead:
 		return
-		
+
 	if roll != -2:
 		roll = randi_range(1, 3)
 		while roll == 2:
