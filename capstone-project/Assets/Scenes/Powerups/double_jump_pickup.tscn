@@ -3,9 +3,14 @@
 [ext_resource type="Script" uid="uid://bfi8dkrdhe4qs" path="res://Assets/Scripts/Powerups/double_jump_pickup.gd" id="1_jupke"]
 [ext_resource type="Texture2D" uid="uid://dmmtakmdma68j" path="res://Assets/Sprites/powerups/glow.png" id="2_jd7ed"]
 [ext_resource type="Texture2D" uid="uid://cfnuppb08w5ro" path="res://Assets/Sprites/powerups/djump.png" id="2_jupke"]
+[ext_resource type="FontFile" uid="uid://baqd61fypdtw4" path="res://Assets/Fonts/GermaniaOne-Regular.ttf" id="4_64qj5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_biyew"]
 size = Vector2(128, 128)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jd7ed"]
+font = ExtResource("4_64qj5")
+font_size = 50
 
 [node name="DoubleJumpPickup" type="Area2D" unique_id=2034132801]
 scale = Vector2(0.5, 0.5)
@@ -21,7 +26,17 @@ texture = ExtResource("2_jd7ed")
 texture = ExtResource("2_jupke")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2111704003]
-visible = false
 shape = SubResource("RectangleShape2D_biyew")
+
+[node name="Label" type="Label" parent="." unique_id=1638682792]
+visible = false
+offset_left = -326.0
+offset_top = -132.0
+offset_right = 328.0
+offset_bottom = 77.0
+text = "Jump (Z | Up) while in the air
+to initiate a double jump!"
+label_settings = SubResource("LabelSettings_jd7ed")
+horizontal_alignment = 1
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

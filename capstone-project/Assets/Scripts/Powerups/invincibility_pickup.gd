@@ -3,9 +3,7 @@ extends Area2D
 @export var area: String = ""
 
 func _ready() -> void:
-	if SaveManager.get_flag("green_invin_powerup_used"):
-		queue_free()
-	if SaveManager.get_flag("pink_invin_powerup_used"):
+	if SaveManager.get_flag("green_invin_powerup_used") or SaveManager.get_flag("pink_invin_powerup_used"):
 		queue_free()
 
 func _on_body_entered(body: Node2D) -> void:
@@ -16,4 +14,7 @@ func _on_body_entered(body: Node2D) -> void:
 			SaveManager.set_flag("green_invin_powerup_used", true)
 		if area == "pink":
 			SaveManager.set_flag("pink_invin_powerup_used", true)
-		queue_free()
+		$Glow.hide()
+		$Sprite2D.hide()
+		$CollisionShape2D.set_deferred("disabled", true)
+		$Label.set_deferred("visible", true)

@@ -3,9 +3,14 @@
 [ext_resource type="Script" uid="uid://cfqnpjua734uo" path="res://Assets/Scripts/Powerups/damage_pickup.gd" id="1_kving"]
 [ext_resource type="Texture2D" uid="uid://dmmtakmdma68j" path="res://Assets/Sprites/powerups/glow.png" id="2_j6yvw"]
 [ext_resource type="Texture2D" uid="uid://cy626pdprwgkb" path="res://Assets/Sprites/powerups/damage_powerup.png" id="2_v5wg8"]
+[ext_resource type="FontFile" uid="uid://baqd61fypdtw4" path="res://Assets/Fonts/GermaniaOne-Regular.ttf" id="4_j6yvw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_biyew"]
 size = Vector2(65, 60)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wdx7j"]
+font = ExtResource("4_j6yvw")
+font_size = 50
 
 [node name="DamagePickup" type="Area2D" unique_id=1027831490]
 collision_layer = 0
@@ -20,8 +25,17 @@ texture = ExtResource("2_j6yvw")
 texture = ExtResource("2_v5wg8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1360262698]
-visible = false
 position = Vector2(-2.5, -1)
 shape = SubResource("RectangleShape2D_biyew")
+
+[node name="Label" type="Label" parent="." unique_id=205760760]
+visible = false
+offset_left = -327.0
+offset_top = -91.0
+offset_right = 327.0
+offset_bottom = 118.0
+text = "Damage Up!"
+label_settings = SubResource("LabelSettings_wdx7j")
+horizontal_alignment = 1
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

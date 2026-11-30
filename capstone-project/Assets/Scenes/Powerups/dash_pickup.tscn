@@ -3,9 +3,14 @@
 [ext_resource type="Script" uid="uid://8uch6nll4s52" path="res://Assets/Scripts/Powerups/dash_pickup.gd" id="1_on3x7"]
 [ext_resource type="Texture2D" uid="uid://1mc82wpclrtj" path="res://Assets/Sprites/powerups/dash_upgrade.png" id="2_modnu"]
 [ext_resource type="Texture2D" uid="uid://dmmtakmdma68j" path="res://Assets/Sprites/powerups/glow.png" id="2_xtmrp"]
+[ext_resource type="FontFile" uid="uid://baqd61fypdtw4" path="res://Assets/Fonts/GermaniaOne-Regular.ttf" id="4_437oa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_biyew"]
 size = Vector2(140, 128)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4l66t"]
+font = ExtResource("4_437oa")
+font_size = 50
 
 [node name="DashPickup" type="Area2D" unique_id=349824792]
 z_index = 1
@@ -23,5 +28,16 @@ texture = ExtResource("2_modnu")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=252724052]
 position = Vector2(0, 10)
 shape = SubResource("RectangleShape2D_biyew")
+
+[node name="Label" type="Label" parent="." unique_id=302173015]
+visible = false
+offset_left = -326.0
+offset_top = -132.0
+offset_right = 328.0
+offset_bottom = 77.0
+text = "Press X while in the air
+to initiate an air dash!"
+label_settings = SubResource("LabelSettings_4l66t")
+horizontal_alignment = 1
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

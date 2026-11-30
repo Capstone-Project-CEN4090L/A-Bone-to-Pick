@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://w4la0yn65g0p" path="res://Assets/Scenes/Enemies/pouncer.tscn" id="6_a0i8x"]
 [ext_resource type="PackedScene" uid="uid://c7ppaga7qfpij" path="res://Assets/Scenes/Powerups/blue_podium.tscn" id="6_jjjww"]
 [ext_resource type="PackedScene" uid="uid://bxtmcb8iwjgqa" path="res://Assets/Scenes/Powerups/health_pickup.tscn" id="6_m1hyg"]
+[ext_resource type="FontFile" uid="uid://baqd61fypdtw4" path="res://Assets/Fonts/GermaniaOne-Regular.ttf" id="7_ql8fm"]
 [ext_resource type="PackedScene" uid="uid://c66s285decul2" path="res://Assets/Scenes/Powerups/double_jump_pickup.tscn" id="8_ql8fm"]
 [ext_resource type="PackedScene" uid="uid://ccvb7ggifdbq4" path="res://Assets/Scenes/Enemies/flying_enemy.tscn" id="9_ql8fm"]
 
@@ -204,6 +205,10 @@ scenes/1/scene = ExtResource("3_ql8fm")
 tile_size = Vector2i(155, 155)
 sources/0 = SubResource("TileSetScenesCollectionSource_iswh2")
 
+[sub_resource type="LabelSettings" id="LabelSettings_awa62"]
+font = ExtResource("7_ql8fm")
+font_size = 30
+
 [node name="DoubleJumpArea" type="Node2D" unique_id=1355189622]
 
 [node name="tile1_main" type="TileMapLayer" parent="." unique_id=1229045269]
@@ -240,12 +245,15 @@ position = Vector2(3011, 487)
 area = "blue"
 
 [node name="Label" type="Label" parent="." unique_id=462464297]
-offset_left = -305.0
-offset_top = -93.0
-offset_right = -68.0
-offset_bottom = -18.0
-text = "Esc > Controls to view Controls
-Refer to as you unlock abilities"
+offset_left = -358.0
+offset_top = -83.0
+offset_right = -29.0
+offset_bottom = 31.0
+text = "Check the controls anytime 
+in the menu!
+(Esc -> Controls)"
+label_settings = SubResource("LabelSettings_awa62")
+horizontal_alignment = 1
 
 [node name="BluePodium" parent="." unique_id=1179382950 instance=ExtResource("6_jjjww")]
 position = Vector2(1829, 992)
@@ -253,3 +261,5 @@ scale = Vector2(0.8, 0.8)
 
 [node name="FlyingEnemy" parent="." unique_id=839433531 instance=ExtResource("9_ql8fm")]
 position = Vector2(-953, 121)
+
+[connection signal="body_entered" from="tile1_main/mushrooms/mushroom" to="tile1_main/mushrooms/mushroom" method="_on_body_entered"]

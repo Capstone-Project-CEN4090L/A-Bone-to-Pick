@@ -11,7 +11,9 @@ func _on_body_entered(body):
 			body.activate_low_gravity(duration)
 			sprite.hide()
 			collision.set_deferred("disabled", true)
+			$Label.set_deferred("visible", true)
 			await get_tree().create_timer(duration).timeout
 			sprite.show()
 			collision.set_deferred("disabled", false)
+			$Label.set_deferred("visible", false)
 			
