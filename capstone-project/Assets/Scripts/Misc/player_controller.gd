@@ -129,13 +129,11 @@ func _physics_process(delta: float) -> void:
 			$sfx.stream = shootsfx
 			$sfx.play()
 		elif is_on_floor() and !is_airattacking and !is_attacking and !attack_cooling_down:
-			attack_cooling_down = true
 			is_attacking = true
+			start_attack_cooldown()
 			skele_sword.play("attack")
 			$sfx.stream = shootsfx
 			$sfx.play()
-			await get_tree().create_timer(attack_cooldown).timeout
-			attack_cooling_down = false
 			
 		#while is_on_floor() and Input.is_action_pressed("run"):
 			#if skele.flip_h:
@@ -193,15 +191,17 @@ func _physics_process(delta: float) -> void:
 		if direction > 0:
 			skele.flip_h = false
 			sword.position.x = 11.0
-			sword.scale.x = 1
+			sword.scale.x = 1.0
 		elif direction < 0:
 			skele.flip_h = true
 			sword.position.x = -11.0
 			sword.scale.x = -1.0
 		if is_on_floor():
-			if direction == 0 and dead == false and !is_attacking:
+			if is_attacking:
+				pass
+			elif direction == 0 and dead == false:
 				skele.play("idle")
-			elif !is_attacking:
+			else:
 				skele.play("walk")
 		else:
 			if skele.animation == "boost" or skele.animation == "doublejump" or is_airattacking:
@@ -277,7 +277,15 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "attack":
 		is_attacking = false
-		skele.play("idle")
+
+		if dead:
+			return
+
+		if is_on_floor():
+			if Input.get_axis("ui_left", "ui_right") == 0:
+				skele.play("idle")
+			else:
+				skele.play("walk")
 	if anim_name == "air_attack":
 		is_airattacking = false
 		if is_on_floor():
@@ -417,6 +425,11 @@ func _on_sword_body_entered(body: Node2D) -> void:
 				knockback_amount = upgraded_knockback
 			
 			body.take_damage(SaveManager.get_player_value("damage"), hit_direction, knockback_amount)
+
+func start_attack_cooldown() -> void:
+	attack_cooling_down = true
+	await get_tree().create_timer(attack_cooldown, false).timeout
+	attack_cooling_down = false
 
 func _on_airsword_body_entered(body: Node2D):
 	if is_airattacking == true and body.has_method("take_damage"):
