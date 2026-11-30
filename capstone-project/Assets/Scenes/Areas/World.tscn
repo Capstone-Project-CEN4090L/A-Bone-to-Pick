@@ -142,7 +142,7 @@ position = Vector2(-1336, -945)
 spawn_id = "air"
 
 [node name="Player" parent="." unique_id=1833664872 instance=ExtResource("16_uvc3f")]
-position = Vector2(237, -15)
+position = Vector2(-1720, -6128)
 
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=1467408983]
 stream = ExtResource("22_7qf85")
