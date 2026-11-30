@@ -14,6 +14,7 @@ func _on_body_entered(body: Node2D) -> void:
 			SaveManager.set_flag("green_invin_powerup_used", true)
 		if area == "pink":
 			SaveManager.set_flag("pink_invin_powerup_used", true)
+		SaveManager.save_at_position(body.global_position)
 		$Glow.hide()
 		$Sprite2D.hide()
 		$CollisionShape2D.set_deferred("disabled", true)

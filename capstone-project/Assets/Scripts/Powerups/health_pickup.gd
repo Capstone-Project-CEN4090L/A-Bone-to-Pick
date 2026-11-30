@@ -14,6 +14,7 @@ func _on_body_entered(body: Node2D) -> void:
 			SaveManager.set_flag("blue_hp_powerup_used", true)
 		elif area == "pink":
 			SaveManager.set_flag("pink_hp_powerup_used", true)
+		SaveManager.save_at_position(body.global_position)
 		body.increase_max_health(2)
 		$Glow.hide()
 		$Sprite2D.hide()

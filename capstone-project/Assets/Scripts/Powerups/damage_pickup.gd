@@ -12,6 +12,7 @@ func _on_body_entered(body: Node2D) -> void:
 		if area == "green":
 			SaveManager.set_flag("green_damage_powerup_used", true)
 		SaveManager.set_player_value("damage", current_damage + 5)
+		SaveManager.save_at_position(body.global_position)
 		$Glow.hide()
 		$Sprite2D.hide()
 		$CollisionShape2D.set_deferred("disabled", true)

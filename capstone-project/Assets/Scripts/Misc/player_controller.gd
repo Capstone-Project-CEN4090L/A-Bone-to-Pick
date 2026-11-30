@@ -21,7 +21,7 @@ const SPEED = 350.0
 const JUMP_VELOCITY = -490.0
 var max_health: int
 var health: int
-var attack_cooldown: float = 0.5
+var attack_cooldown: float = 0.2
 var attack_cooling_down: bool = false
 @export var normal_knockback: float = 150.0
 @export var upgraded_knockback: float = 300.0

@@ -1,9 +1,9 @@
 extends CharacterBody2D
 
-@export var max_health: int = 240
+@export var max_health: int = 30
 var health: int
 
-@export var move_speed: float = 200.0
+@export var move_speed: float = 150.0
 @export var patrol_distance: float = 1600.0
 @export var contact_damage: int = 2
 @export var spike_cooldown: float = 0.2
@@ -161,7 +161,7 @@ func dash(dashcount: int):
 	sprite.play("boss_crouch")
 	$sfx.stream = chargesfx
 	$sfx.play()
-	await get_tree().create_timer(0.8, false).timeout
+	await get_tree().create_timer(1.0, false).timeout
 	
 	if dead:
 		return
@@ -277,8 +277,12 @@ func summon_spikes_right() -> void:
 			return
 		if !spike.has_method("fall"):
 			continue
-		spike.fall()
-		await get_tree().create_timer(spike_cooldown, false).timeout
+		if health < max_health / 2:
+			spike.fast_fall()
+			await get_tree().create_timer(spike_cooldown / 2, false).timeout
+		else:
+			spike.fall()
+			await get_tree().create_timer(spike_cooldown, false).timeout
 	if dead:
 		return
 	await get_tree().create_timer(attack_cooldown, false).timeout
@@ -295,8 +299,12 @@ func summon_spikes_left() -> void:
 			return
 		if !spike.has_method("fall"):
 			continue
-		spike.fall()
-		await get_tree().create_timer(spike_cooldown, false).timeout
+		if health < max_health / 2:
+			spike.fast_fall()
+			await get_tree().create_timer(spike_cooldown / 2, false).timeout
+		else:
+			spike.fall()
+			await get_tree().create_timer(spike_cooldown, false).timeout
 	if dead:
 		return
 
