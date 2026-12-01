@@ -17,3 +17,5 @@ func _on_body_entered(body: Node2D) -> void:
 		$Sprite2D.hide()
 		$CollisionShape2D.set_deferred("disabled", true)
 		$Label.set_deferred("visible", true)
+		await get_tree().create_timer(3.0).timeout
+		queue_free()

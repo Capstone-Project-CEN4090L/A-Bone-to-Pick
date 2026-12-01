@@ -9,7 +9,7 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("get_pickup"):
 		var current_invincibility = SaveManager.get_player_value("invincibility")
-		SaveManager.set_player_value("invincibility", current_invincibility * 1.5)
+		SaveManager.set_player_value("invincibility", current_invincibility * 2.0)
 		if area == "green":
 			SaveManager.set_flag("green_invin_powerup_used", true)
 		if area == "pink":
@@ -19,3 +19,5 @@ func _on_body_entered(body: Node2D) -> void:
 		$Sprite2D.hide()
 		$CollisionShape2D.set_deferred("disabled", true)
 		$Label.set_deferred("visible", true)
+		await get_tree().create_timer(3.0).timeout
+		queue_free()

@@ -44,14 +44,16 @@ func play_music() -> void:
 	print("Playing music")
 	await get_tree().create_timer(0.2).timeout
 	$LeadIn.play()
-	var audio_tween := create_tween()
-	audio_tween.tween_method(func(linear_val: float) -> void:
-		$LeadIn.volume_db = linear_to_db(linear_val), db_to_linear(-30), db_to_linear(-15), 0.6)
+	var lead_tween := create_tween()
+	lead_tween.tween_method(func(linear_val: float) -> void:
+		$LeadIn.volume_db = linear_to_db(linear_val), db_to_linear(-30), db_to_linear(-20), 0.6)
 	await get_tree().create_timer(0.1).timeout
-	audio_tween.tween_method(func(linear_val: float) -> void:
-		$TitleMusic.volume_db = linear_to_db(linear_val), db_to_linear(-15), db_to_linear(-80.0), 0.3)
-	await get_tree().create_timer(0.57).timeout
+	var title_tween := create_tween()
+	title_tween.tween_method(func(linear_val: float) -> void:
+		$TitleMusic.volume_db = linear_to_db(linear_val), db_to_linear(-50), db_to_linear(-80.0), 0.2)
+	await get_tree().create_timer(0.2).timeout
 	$TitleMusic.stop()
+	await get_tree().create_timer(0.39).timeout
 	world_music.play()
 	await get_tree().create_timer(0.1).timeout
 	$LeadIn.stop()

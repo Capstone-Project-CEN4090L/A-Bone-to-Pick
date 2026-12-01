@@ -23,6 +23,7 @@ var max_health: int
 var health: int
 var attack_cooldown: float = 0.2
 var attack_cooling_down: bool = false
+var air_attack_cooling_down: bool = false
 @export var normal_knockback: float = 150.0
 @export var upgraded_knockback: float = 300.0
 @export var normal_gravity_multiplier: float = 1.5
@@ -117,13 +118,12 @@ func _physics_process(delta: float) -> void:
 	
 	# Attack
 	if Input.is_action_just_pressed("attack"):
-		if not is_on_floor() and can_airattack and !is_airattacking and SaveManager.get_player_value("has_air_attack"):
+		if not is_on_floor() and !air_attack_cooling_down and !is_airattacking and SaveManager.get_player_value("has_air_attack"):
 			if dashing:
 				dashing = false
 				skele_hitbox.position = Vector2(-1, 9.758)
 				skele_hitbox.shape.size = Vector2(14.679, 28.463)
 			is_attacking = false
-			can_airattack = false
 			is_airattacking = true
 			skele_sword.play("air_attack")
 			$sfx.stream = shootsfx
@@ -160,6 +160,8 @@ func _physics_process(delta: float) -> void:
 
 	# Refreshes jump, double jump and dash upon touching the ground
 	if is_on_floor():
+		if !low_gravity_active:
+			skele.modulate = Color(1.0, 1.0, 1.0, 1.0)
 		can_jump = true
 		can_doublejump = true
 		can_dash = true
@@ -222,6 +224,8 @@ func _physics_process(delta: float) -> void:
 				$sfx.play()
 				can_doublejump = false
 				skele.play("doublejump")
+				if !low_gravity_active:
+					skele.modulate = Color(0.667, 0.667, 0.667, 1.0)
 				velocity.y = JUMP_VELOCITY * 1.02
 
 		# Handle jump.
@@ -254,7 +258,7 @@ func _physics_process(delta: float) -> void:
 
 func cancel_air_attack() -> void:
 	is_airattacking = false
-	
+
 	if skele_sword.current_animation == "air_attack":
 		skele_sword.stop()
 		
@@ -310,7 +314,12 @@ func take_damage(amount: int = 1, hitdirection: int = 0, bosshit: bool = false) 
 
 	skele.modulate = Color(1, 0, 0)
 	var tween = create_tween()
-	tween.tween_property(skele, "modulate", Color(1, 1, 1), 0.2)
+	if can_doublejump or !SaveManager.get_player_value("has_double_jump"):
+		tween.tween_property(skele, "modulate", Color(1, 1, 1), 0.2)
+	elif low_gravity_active:
+		tween.tween_property(skele, "modulate", Color(0.0, 0.532, 0.98, 1.0), 0.2)
+	else:
+		tween.tween_property(skele, "modulate", Color(0.667, 0.667, 0.667, 1.0), 0.2)
 
 	if health <= 0:
 		die()
@@ -408,7 +417,6 @@ func flash() -> void:
 	skele.visible = true
 
 func get_pickup():
-	
 	pass
 
 func _on_sword_body_entered(body: Node2D) -> void:
@@ -431,15 +439,22 @@ func start_attack_cooldown() -> void:
 	await get_tree().create_timer(attack_cooldown, false).timeout
 	attack_cooling_down = false
 
+func start_air_attack_cooldown() -> void:
+	air_attack_cooling_down = true
+	await get_tree().create_timer(attack_cooldown, false).timeout
+	air_attack_cooling_down = false
+
 func _on_airsword_body_entered(body: Node2D):
 	if is_airattacking == true and body.has_method("take_damage"):
 		if body.is_in_group("boss") and body.invincible:
 			return
-		
+
 		velocity.y = JUMP_VELOCITY
 		can_airattack = true
 		can_dash = true
 		can_doublejump = true
+		if !low_gravity_active:
+			skele.modulate = Color(1.0, 1.0, 1.0, 1.0)
 		var hit_direction = Vector2.RIGHT
 		
 		if skele.flip_h:
@@ -454,6 +469,8 @@ func _on_airsword_body_entered(body: Node2D):
 			
 func _on_airsword_area_entered(area: Node2D) -> void:
 	if is_airattacking and area.has_method("take_damage"):
+		if !low_gravity_active:
+			skele.modulate = Color(1.0, 1.0, 1.0, 1.0)
 		velocity.y = JUMP_VELOCITY * 1.5
 		area.bounce()
 		can_airattack = true

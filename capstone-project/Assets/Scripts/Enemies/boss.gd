@@ -284,7 +284,7 @@ func summon_spikes_right() -> void:
 			return
 		if !spike.has_method("fall"):
 			continue
-		if health < max_health / 2:
+		if health <= 80:
 			spike.fast_fall()
 			await get_tree().create_timer(spike_cooldown / 2, false).timeout
 		else:
@@ -306,7 +306,7 @@ func summon_spikes_left() -> void:
 			return
 		if !spike.has_method("fall"):
 			continue
-		if health < max_health / 2:
+		if health <= 80:
 			spike.fast_fall()
 			await get_tree().create_timer(spike_cooldown / 2, false).timeout
 		else:
