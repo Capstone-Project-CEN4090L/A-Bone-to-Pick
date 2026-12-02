@@ -93,7 +93,7 @@ func _physics_process(delta: float) -> void:
 	if Engine.time_scale != 1:
 		invincible = true
 
-	var direction = Input.get_axis("ui_left", "ui_right")
+	var direction = Input.get_axis("move_left", "move_right")
 	
 	# Add the gravity.
 	if not is_on_floor() and skele.animation != "boost":
@@ -239,11 +239,11 @@ func _physics_process(delta: float) -> void:
 			skele.play("jump")
 			
 		if !is_on_floor():
-			if Input.is_action_pressed("ui_left"):
+			if Input.is_action_pressed("move_left"):
 				velocity.x = lerp(velocity.x, -walk_speed, lerprate)
-			if Input.is_action_pressed("ui_right"):
+			if Input.is_action_pressed("move_right"):
 				velocity.x = lerp(velocity.x, walk_speed, lerprate)
-			elif !Input.is_action_pressed("ui_left") and !Input.is_action_pressed("ui_right"):
+			elif !Input.is_action_pressed("move_left") and !Input.is_action_pressed("move_right"):
 				velocity.x = lerp(velocity.x, 0.0, 0.1)
 				
 
@@ -282,7 +282,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 			return
 
 		if is_on_floor():
-			if Input.get_axis("ui_left", "ui_right") == 0:
+			if Input.get_axis("move_left", "move_right") == 0:
 				skele.play("idle")
 			else:
 				skele.play("walk")
