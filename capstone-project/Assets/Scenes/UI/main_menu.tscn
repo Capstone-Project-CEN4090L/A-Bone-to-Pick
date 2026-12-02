@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://b0s1jo7uort5e" path="res://Assets/Sprites/titlescreen/animationframes/21.png" id="22_n6yno"]
 [ext_resource type="Texture2D" uid="uid://dyvqtebyggt38" path="res://Assets/Sprites/titlescreen/title.png" id="23_2xqbw"]
 [ext_resource type="Texture2D" uid="uid://dhfj4wntaoi16" path="res://Assets/Sprites/titlescreen/title_options.png" id="24_474xi"]
+[ext_resource type="PackedScene" uid="uid://fcwn8iq466r6" path="res://Assets/Scenes/UI/popup.tscn" id="25_35sum"]
 [ext_resource type="AudioStream" uid="uid://51kamcna8st4" path="res://Assets/Sounds/match.mp3" id="25_118wh"]
 [ext_resource type="AudioStream" uid="uid://d31ie2pornuvf" path="res://Assets/Sounds/titlescreen/firewhoosh.mp3" id="25_xwaui"]
 [ext_resource type="AudioStream" uid="uid://df6h0w3hj6dv0" path="res://Assets/Sounds/titlescreen/firecrackle.mp3" id="26_svk1m"]
@@ -138,6 +139,52 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gp3su"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_118wh"]
+bg_color = Color(0, 0, 0, 0.3372549)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.7490196, 0.4, 0.8627451)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(1, 0.6, 0.2, 0.4392157)
+shadow_size = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tqx20"]
+bg_color = Color(1, 1, 1, 0.12156863)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.7490196, 0.4, 0.8627451)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(1, 0.6, 0.2, 0.4392157)
+shadow_size = 14
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0miwk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_35sum"]
+bg_color = Color(1, 1, 1, 0.12156863)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.7490196, 0.4, 0.8627451)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(1, 0.6, 0.2, 0.4392157)
+shadow_size = 14
+
 [node name="MainMenu" type="Control" unique_id=1975320954]
 layout_mode = 3
 anchors_preset = 15
@@ -170,57 +217,76 @@ grow_vertical = 2
 color = Color(0.023529412, 0.039215688, 0.05490196, 1)
 
 [node name="new_game_button" type="Button" parent="." unique_id=2097986086]
-self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 689.0
 offset_top = 467.0
 offset_right = 926.0
 offset_bottom = 545.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_gp3su")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_118wh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tqx20")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_0miwk")
+theme_override_styles/focus = SubResource("StyleBoxFlat_35sum")
 disabled = true
-text = "NEW GAME"
 
 [node name="resume_game_button" type="Button" parent="." unique_id=1563367579]
-self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 949.0
 offset_top = 468.0
 offset_right = 1186.0
 offset_bottom = 546.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_gp3su")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_118wh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tqx20")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_0miwk")
+theme_override_styles/focus = SubResource("StyleBoxFlat_35sum")
 disabled = true
-text = "CONTINUE"
 
 [node name="options_button" type="Button" parent="." unique_id=1762196331]
-self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 689.0
 offset_top = 561.0
 offset_right = 926.0
 offset_bottom = 640.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_gp3su")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_118wh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tqx20")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_0miwk")
+theme_override_styles/focus = SubResource("StyleBoxFlat_35sum")
 disabled = true
-text = "OPTIONS"
 
 [node name="quit_button" type="Button" parent="." unique_id=1914177145]
-self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 949.0
 offset_top = 562.0
 offset_right = 1187.0
 offset_bottom = 640.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_gp3su")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_118wh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tqx20")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_0miwk")
+theme_override_styles/focus = SubResource("StyleBoxFlat_35sum")
 disabled = true
-text = "QUIT"
+
+[node name="Popup" parent="." unique_id=749819021 instance=ExtResource("25_35sum")]
+layout_mode = 1
 
 [node name="match" type="AudioStreamPlayer" parent="." unique_id=755118116]
 stream = ExtResource("25_118wh")
+bus = &"SFX"
 
 [node name="whoosh" type="AudioStreamPlayer" parent="." unique_id=1694447722]
 stream = ExtResource("25_xwaui")
 volume_db = -80.0
+bus = &"SFX"
 
 [node name="crackle" type="AudioStreamPlayer" parent="." unique_id=1116868628]
 stream = ExtResource("26_svk1m")
+bus = &"SFX"
 
 [node name="stone" type="AudioStreamPlayer" parent="." unique_id=898340652]
 stream = ExtResource("28_35sum")
+bus = &"SFX"
 
 [connection signal="animation_finished" from="Animation" to="." method="_on_animation_animation_finished"]
 [connection signal="pressed" from="new_game_button" to="." method="_on_new_game_button_pressed"]
