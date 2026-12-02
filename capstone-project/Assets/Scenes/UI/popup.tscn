@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://fcwn8iq466r6"]
+
+[ext_resource type="Theme" uid="uid://d1pn0bd8j65ku" path="res://Assets/Sprites/UI/Pause_theme.tres" id="1_7xcjg"]
+
+[node name="Popup" type="Control" unique_id=749819021]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="." unique_id=75656440]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4862745)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=777010571]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=73590839]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme = ExtResource("1_7xcjg")
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel" unique_id=319891392]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Message" type="Label" parent="Center/Panel/VBox" unique_id=2025802042]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/VBox" unique_id=1792675219]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="YesButton" type="Button" parent="Center/Panel/VBox/Buttons" unique_id=1861680228]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../NoButton")
+focus_neighbor_bottom = NodePath(".")
+
+[node name="NoButton" type="Button" parent="Center/Panel/VBox/Buttons" unique_id=968782391]
+layout_mode = 2
+focus_neighbor_left = NodePath("../YesButton")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")

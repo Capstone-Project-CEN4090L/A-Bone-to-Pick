@@ -6,3 +6,4 @@
 stream = ExtResource("1_7olww")
 volume_db = -15.0
 autoplay = true
+bus = &"Music"

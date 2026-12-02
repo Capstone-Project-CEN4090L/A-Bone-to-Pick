@@ -652,12 +652,16 @@ script = ExtResource("1_sgob1")
 
 [node name="bgmusic" type="AudioStreamPlayer2D" parent="." unique_id=130236485]
 volume_db = -5.0
+bus = &"Music"
 
 [node name="sfx" type="AudioStreamPlayer2D" parent="." unique_id=1010535345]
+bus = &"SFX"
 
 [node name="fall" type="AudioStreamPlayer2D" parent="." unique_id=1943448161]
+bus = &"SFX"
 
 [node name="boost" type="AudioStreamPlayer2D" parent="." unique_id=1319039821]
+bus = &"SFX"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1946299936]
 offset = Vector2(0, -10)
