@@ -63,9 +63,9 @@ texture = ExtResource("8_7pbbg")
 offset_top = 170.0
 offset_right = 40.0
 offset_bottom = 210.0
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.45, 0.45)
 theme = ExtResource("9_wnvkf")
-theme_override_constants/separation = 20
+theme_override_constants/separation = 150
 
 [node name="DamageSlot" type="TextureRect" parent="MinorPowerups" unique_id=1276907358]
 layout_mode = 2
