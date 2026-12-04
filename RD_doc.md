@@ -85,7 +85,7 @@ graph LR
 ____
 
 5. Class Diagram and/or Sequence Diagrams
-   ![Class diagram](inc2_class_diagram.drawio.svg)
+   ![Class diagram](inc3_class_diagram.drawio.svg)
 
 ____
 
