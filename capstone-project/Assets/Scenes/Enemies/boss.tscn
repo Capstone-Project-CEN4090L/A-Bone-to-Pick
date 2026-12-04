@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://8smeegy5uyit"]
+
+[ext_resource type="Script" uid="uid://crrtm5guecq3q" path="res://Assets/Scripts/Enemies/boss.gd" id="1_2f6fd"]
+[ext_resource type="Texture2D" uid="uid://o4unxw8xh22k" path="res://Assets/Sprites/tag/placeholder_boss.png" id="1_6rgrk"]
+[ext_resource type="Texture2D" uid="uid://dyqs11vlm4buv" path="res://Assets/Sprites/boss/bosssheet.png" id="2_rx0ty"]
+[ext_resource type="Texture2D" uid="uid://bwbjskfwgnisv" path="res://Assets/Sprites/boss/bosswindup.png" id="3_mlxfd"]
+[ext_resource type="AudioStream" uid="uid://bs3lc5ca1fq1h" path="res://Assets/Sounds/music/BossRoom.mp3" id="5_jcdpe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlxfd"]
+atlas = ExtResource("2_rx0ty")
+region = Rect2(0, 0, 310, 310)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rx0ty"]
+atlas = ExtResource("2_rx0ty")
+region = Rect2(0, 310, 310, 310)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jcdpe"]
+atlas = ExtResource("2_rx0ty")
+region = Rect2(620, 0, 310, 310)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8vnc"]
+atlas = ExtResource("2_rx0ty")
+region = Rect2(310, 310, 310, 310)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5oo4v"]
+atlas = ExtResource("3_mlxfd")
+region = Rect2(0, 0, 310, 310)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ml5k"]
+atlas = ExtResource("3_mlxfd")
+region = Rect2(310, 0, 310, 310)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u6chf"]
+atlas = ExtResource("2_rx0ty")
+region = Rect2(310, 0, 310, 310)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_biyew"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mlxfd")
+}],
+"loop": 1,
+"name": &"boss",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rx0ty")
+}],
+"loop": 1,
+"name": &"boss_crouch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jcdpe")
+}],
+"loop": 1,
+"name": &"boss_dash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s8vnc")
+}],
+"loop": 1,
+"name": &"boss_death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5oo4v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ml5k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u6chf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u6chf")
+}],
+"loop": 0,
+"name": &"boss_spikes",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6rgrk")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rr4bj"]
+size = Vector2(65, 158)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_biyew"]
+size = Vector2(62.00001, 131.60002)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kd4fp"]
+size = Vector2(146.00002, 76.85716)
+
+[node name="Boss" type="CharacterBody2D" unique_id=1590839454 groups=["boss"]]
+process_mode = 1
+z_index = -1
+scale = Vector2(3.5, 3.5)
+collision_layer = 8
+script = ExtResource("1_2f6fd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1323415633]
+z_index = 1
+position = Vector2(-20.285713, -69.428566)
+scale = Vector2(0.99999994, 0.99999994)
+sprite_frames = SubResource("SpriteFrames_biyew")
+animation = &"boss_death"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1721739944]
+position = Vector2(-8.14285, -44.07817)
+scale = Vector2(1.5055261, 1.5055261)
+shape = SubResource("RectangleShape2D_rr4bj")
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=654166267]
+position = Vector2(-4.857143, -48.000004)
+scale = Vector2(1.5055264, 1.5055264)
+collision_layer = 2
+collision_mask = 4
+
+[node name="dash_attack" type="CollisionShape2D" parent="AttackArea" unique_id=2049553388]
+position = Vector2(-4.1999984, 11.800001)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_biyew")
+disabled = true
+
+[node name="air_dash_attack" type="CollisionShape2D" parent="AttackArea" unique_id=360760058]
+position = Vector2(0.14286368, -5.571428)
+scale = Vector2(0.9999995, 0.9999995)
+shape = SubResource("RectangleShape2D_kd4fp")
+disabled = true
+
+[node name="sfx" type="AudioStreamPlayer2D" parent="." unique_id=1669655400]
+volume_db = 5.0
+bus = &"SFX"
+
+[node name="sfx2" type="AudioStreamPlayer2D" parent="." unique_id=848832103]
+scale = Vector2(0.99999994, 0.99999994)
+volume_db = 5.0
+bus = &"SFX"
+
+[node name="BossMusic" type="AudioStreamPlayer" parent="." unique_id=2115892523]
+stream = ExtResource("5_jcdpe")
+volume_db = -25.0
+autoplay = true
+bus = &"Music"
+
+[connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]

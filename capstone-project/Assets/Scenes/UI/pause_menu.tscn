@@ -1,0 +1,208 @@
+[gd_scene format=3 uid="uid://c8h7yg8thtlv"]
+
+[ext_resource type="Script" uid="uid://cbfviwristyvu" path="res://Assets/Scripts/UI/pause_menu.gd" id="1_0jt6v"]
+[ext_resource type="Theme" uid="uid://d1pn0bd8j65ku" path="res://Assets/Sprites/UI/Pause_theme.tres" id="2_broff"]
+[ext_resource type="Texture2D" uid="uid://dv7ulbucy2f04" path="res://Assets/Sprites/titlescreen/menu_options.png" id="2_x6rj3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_58pwi"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_57qt1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iwsbd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_llpqp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_op0pa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_muw38"]
+atlas = ExtResource("2_x6rj3")
+region = Rect2(455, 110, 372, 132)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ikee3"]
+atlas = ExtResource("2_x6rj3")
+region = Rect2(455, 242, 372, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k81hi"]
+atlas = ExtResource("2_x6rj3")
+region = Rect2(455, 372, 372, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pebaf"]
+atlas = ExtResource("2_x6rj3")
+region = Rect2(455, 502, 372, 130)
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1801952764]
+process_mode = 3
+script = ExtResource("1_0jt6v")
+
+[node name="Root" type="Control" parent="." unique_id=1059980430]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root" unique_id=1953826208]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="Center" type="CenterContainer" parent="Root" unique_id=2016233330]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Root/Center" unique_id=553399104]
+custom_minimum_size = Vector2(420, 320)
+layout_mode = 2
+theme = ExtResource("2_broff")
+
+[node name="Margin" type="MarginContainer" parent="Root/Center/PanelContainer" unique_id=685217388]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="MainPage" type="VBoxContainer" parent="Root/Center/PanelContainer/Margin" unique_id=1595306950]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="ResumeButton" type="Button" parent="Root/Center/PanelContainer/Margin/MainPage" unique_id=77940027]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/icon_normal_color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+theme_override_colors/icon_pressed_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_58pwi")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_57qt1")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_iwsbd")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_llpqp")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_op0pa")
+icon = SubResource("AtlasTexture_muw38")
+
+[node name="OptionsButton" type="Button" parent="Root/Center/PanelContainer/Margin/MainPage" unique_id=605151293]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/icon_normal_color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+theme_override_colors/icon_pressed_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_58pwi")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_57qt1")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_iwsbd")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_llpqp")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_op0pa")
+icon = SubResource("AtlasTexture_ikee3")
+
+[node name="ControlsButton" type="Button" parent="Root/Center/PanelContainer/Margin/MainPage" unique_id=294473503]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/icon_normal_color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+theme_override_colors/icon_pressed_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_58pwi")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_57qt1")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_iwsbd")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_llpqp")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_op0pa")
+icon = SubResource("AtlasTexture_k81hi")
+
+[node name="QuitButton" type="Button" parent="Root/Center/PanelContainer/Margin/MainPage" unique_id=828759112]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/icon_normal_color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+theme_override_colors/icon_pressed_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_58pwi")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_57qt1")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_iwsbd")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_llpqp")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_op0pa")
+icon = SubResource("AtlasTexture_pebaf")
+
+[node name="OptionsPage" type="VBoxContainer" parent="Root/Center/PanelContainer/Margin" unique_id=1268344096]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Title" type="Label" parent="Root/Center/PanelContainer/Margin/OptionsPage" unique_id=2050134251]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Options"
+horizontal_alignment = 1
+
+[node name="VolumeLabel" type="Label" parent="Root/Center/PanelContainer/Margin/OptionsPage" unique_id=143444924]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Volume"
+horizontal_alignment = 1
+
+[node name="MasterLabel" type="Label" parent="Root/Center/PanelContainer/Margin/OptionsPage" unique_id=1016847624]
+layout_mode = 2
+text = "Master:
+"
+horizontal_alignment = 1
+
+[node name="MasterSlider" type="HSlider" parent="Root/Center/PanelContainer/Margin/OptionsPage" unique_id=1163032808]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MusicLabel" type="Label" parent="Root/Center/PanelContainer/Margin/OptionsPage" unique_id=359678617]
+layout_mode = 2
+text = "Music:
+"
+horizontal_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="Root/Center/PanelContainer/Margin/OptionsPage" unique_id=2022663479]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SFXLabel" type="Label" parent="Root/Center/PanelContainer/Margin/OptionsPage" unique_id=1082490033]
+layout_mode = 2
+text = "Sound Effects:
+"
+horizontal_alignment = 1
+
+[node name="SFXSlider" type="HSlider" parent="Root/Center/PanelContainer/Margin/OptionsPage" unique_id=1635302834]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="BackButton" type="Button" parent="Root/Center/PanelContainer/Margin/OptionsPage" unique_id=1383920772]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Back"
+
+[node name="ControlsPage" type="VBoxContainer" parent="Root/Center/PanelContainer/Margin" unique_id=720309583]
+visible = false
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Root/Center/PanelContainer/Margin/ControlsPage" unique_id=217223674]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "CONTROLS"
+horizontal_alignment = 1
+
+[node name="BindGrid" type="GridContainer" parent="Root/Center/PanelContainer/Margin/ControlsPage" unique_id=2114969552]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="ResetButton" type="Button" parent="Root/Center/PanelContainer/Margin/ControlsPage" unique_id=1543066134]
+layout_mode = 2
+text = "Reset to Defaults"
+
+[node name="BackButton" type="Button" parent="Root/Center/PanelContainer/Margin/ControlsPage" unique_id=1506647366]
+layout_mode = 2
+text = "Back"

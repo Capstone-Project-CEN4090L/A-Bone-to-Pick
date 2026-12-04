@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://67m0s4xswpl8"]
+
+[ext_resource type="Script" uid="uid://hqpc8ymglyk5" path="res://Assets/Scripts/Autoloads/fullscreen_root.gd" id="1_4aiwi"]
+
+[node name="fullscreen_root" type="Node2D" unique_id=226020253]
+script = ExtResource("1_4aiwi")

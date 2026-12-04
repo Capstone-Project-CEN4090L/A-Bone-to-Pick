@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b57su73qbq8sr"]
+
+[ext_resource type="Script" uid="uid://b8b6lyu66gytg" path="res://Assets/Scripts/Autoloads/SceneManager.gd" id="1_og6u6"]
+[ext_resource type="AudioStream" uid="uid://dyat70ds6i21h" path="res://Assets/Sounds/music/dagamemusicprodbyandrew.mp3" id="2_vevvv"]
+[ext_resource type="AudioStream" uid="uid://xx3yn3nvmvwd" path="res://Assets/Sounds/music/leadin.mp3" id="3_ldu4h"]
+[ext_resource type="AudioStream" uid="uid://cju0wm23ad5j" path="res://Assets/Sounds/music/menuloop.mp3" id="4_kcbl0"]
+
+[node name="SceneManager" type="Node2D" unique_id=193782312]
+script = ExtResource("1_og6u6")
+
+[node name="FadeLayer" type="CanvasLayer" parent="." unique_id=333819704]
+layer = 100
+
+[node name="BlackScreen" type="ColorRect" parent="FadeLayer" unique_id=1624568298]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="WorldMusic" type="AudioStreamPlayer" parent="." unique_id=1911581249]
+stream = ExtResource("2_vevvv")
+volume_db = -15.0
+bus = &"Music"
+
+[node name="LeadIn" type="AudioStreamPlayer" parent="." unique_id=1620419818]
+stream = ExtResource("3_ldu4h")
+volume_db = -30.0
+bus = &"Music"
+
+[node name="TitleMusic" type="AudioStreamPlayer" parent="." unique_id=2136639823]
+stream = ExtResource("4_kcbl0")
+volume_db = -20.0
+bus = &"Music"
