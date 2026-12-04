@@ -16,8 +16,8 @@ var health: int
 
 @export var detection_range: float = 300.0
 @export var vertical_detection_range: float = 80.0
-@export var windup_time: float = 0.5
-@export var recover_time: float = 1.0
+@export var windup_time: float = 0.4
+@export var recover_time: float = 0.6
 @export var pounce_jump_velocity: float = 350.0
 @export var max_pounce_speed: float = 400.0
 @export var attack_damage: int = 2
@@ -87,7 +87,6 @@ func start_windup():
 	# face player
 	face_direction(sign(pounce_target.x - global_position.x))
 	
-	# TO DO: change "idle" to "windup" once a crouch/windup animation exists
 	sprite.play("pouncer_wind")
 	
 func _windup_state(delta):

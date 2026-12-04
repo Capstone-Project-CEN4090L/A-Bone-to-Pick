@@ -235,7 +235,7 @@ tile_map_data = PackedByteArray("AAAuAAwAAAAAAAAAAWA=")
 tile_set = SubResource("TileSet_biyew")
 
 [node name="pouncer" parent="." unique_id=2133663499 instance=ExtResource("6_a0i8x")]
-position = Vector2(-86, 829)
+position = Vector2(132, 828)
 
 [node name="DoubleJumpPickup" parent="." unique_id=2034132801 instance=ExtResource("8_ql8fm")]
 position = Vector2(1830, 956)
@@ -261,5 +261,15 @@ scale = Vector2(0.8, 0.8)
 
 [node name="FlyingEnemy" parent="." unique_id=839433531 instance=ExtResource("9_ql8fm")]
 position = Vector2(-953, 121)
+
+[node name="Label2" type="Label" parent="." unique_id=1282224827]
+offset_left = -398.0
+offset_top = 709.0
+offset_right = -69.0
+offset_bottom = 823.0
+text = "Press C 
+to attack!"
+label_settings = SubResource("LabelSettings_awa62")
+horizontal_alignment = 1
 
 [connection signal="body_entered" from="tile1_main/mushrooms/mushroom" to="tile1_main/mushrooms/mushroom" method="_on_body_entered"]
