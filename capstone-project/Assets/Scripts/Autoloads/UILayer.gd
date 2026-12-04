@@ -21,6 +21,9 @@ func _ready() -> void:
 	
 	
 
+
 func set_gameplay_ui(enabled):
 	UI_root.visible = enabled
 	pause_menu.can_pause = enabled
+	if enabled:
+		UI_root.refresh_powerups()
