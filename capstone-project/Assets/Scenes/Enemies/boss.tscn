@@ -151,7 +151,7 @@ bus = &"SFX"
 
 [node name="BossMusic" type="AudioStreamPlayer" parent="." unique_id=2115892523]
 stream = ExtResource("5_jcdpe")
-volume_db = -30.0
+volume_db = -25.0
 autoplay = true
 bus = &"Music"
 

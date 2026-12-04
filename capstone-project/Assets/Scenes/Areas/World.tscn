@@ -116,7 +116,7 @@ position = Vector2(-1426, -3286)
 [node name="Teleporters" type="Node2D" parent="." unique_id=1283475550]
 
 [node name="Dash_Teleporter" parent="Teleporters" unique_id=349261333 instance=ExtResource("14_2vqwk")]
-position = Vector2(643, -6466)
+position = Vector2(661, -6490.0005)
 scale = Vector2(3, 3)
 destination_spawn_id = "dash"
 
@@ -125,14 +125,14 @@ position = Vector2(-348, -945)
 spawn_id = "dash"
 
 [node name="Boss_Teleporter" parent="Teleporters" unique_id=2049816952 instance=ExtResource("14_2vqwk")]
-position = Vector2(-1118, -6033)
+position = Vector2(-1118, -6068)
 scale = Vector2(3, 3)
 teleport_type = 1
 destination_spawn_id = "boss"
 destination_scene = "uid://cvwe1pcj22xy5"
 
 [node name="Air_Attack_Teleporter" parent="Teleporters" unique_id=1297123768 instance=ExtResource("14_2vqwk")]
-position = Vector2(-6041, -5761)
+position = Vector2(-6046, -5810)
 scale = Vector2(3, 3)
 destination_spawn_id = "air"
 
@@ -141,4 +141,4 @@ position = Vector2(-1336, -945)
 spawn_id = "air"
 
 [node name="Player" parent="." unique_id=1833664872 instance=ExtResource("16_uvc3f")]
-position = Vector2(220, -16)
+position = Vector2(214, -16)

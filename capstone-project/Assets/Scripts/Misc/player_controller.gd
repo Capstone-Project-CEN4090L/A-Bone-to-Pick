@@ -314,10 +314,10 @@ func take_damage(amount: int = 1, hitdirection: int = 0, bosshit: bool = false) 
 
 	skele.modulate = Color(1, 0, 0)
 	var tween = create_tween()
-	if can_doublejump or !SaveManager.get_player_value("has_double_jump"):
-		tween.tween_property(skele, "modulate", Color(1, 1, 1), 0.2)
-	elif low_gravity_active:
+	if low_gravity_active:
 		tween.tween_property(skele, "modulate", Color(0.0, 0.532, 0.98, 1.0), 0.2)
+	elif can_doublejump or !SaveManager.get_player_value("has_double_jump"):
+		tween.tween_property(skele, "modulate", Color(1, 1, 1), 0.2)
 	else:
 		tween.tween_property(skele, "modulate", Color(0.667, 0.667, 0.667, 1.0), 0.2)
 
@@ -330,10 +330,10 @@ func take_damage(amount: int = 1, hitdirection: int = 0, bosshit: bool = false) 
 		knockback_direction = hitdirection
 		if bosshit:
 			being_SUPER_knocked_back = true
-			await get_tree().create_timer(0.3).timeout
+			await get_tree().create_timer(0.3, false).timeout
 		else:
 			being_knocked_back = true
-			await get_tree().create_timer(0.1).timeout
+			await get_tree().create_timer(0.1, false).timeout
 		if bosshit:
 			being_SUPER_knocked_back = false
 		else:
@@ -382,9 +382,9 @@ func die():
 	skele.play("dead")
 	$sfx.stream = deadsfx
 	$sfx.play()
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(2.0, false).timeout
 	SceneManager.die_fade(scene_path, checkpoint_id)
-	await get_tree().create_timer(0.9).timeout
+	await get_tree().create_timer(0.9, false).timeout
 	set_health(max_health)
 	
 func die_fast():
@@ -412,7 +412,7 @@ func flash() -> void:
 	var invincibility_timer = SaveManager.get_player_value("invincibility")
 	while timer < invincibility_timer:
 		skele.visible = !skele.visible
-		await get_tree().create_timer(flash_timer).timeout
+		await get_tree().create_timer(flash_timer, false).timeout
 		timer += flash_timer
 	skele.visible = true
 
@@ -465,7 +465,7 @@ func _on_airsword_body_entered(body: Node2D):
 		if knockback_upgrade_unlocked and extra_knockback_enabled:
 			knockback_amount = upgraded_knockback
 		
-		body.take_damage(10, hit_direction, knockback_amount)
+		body.take_damage(SaveManager.get_player_value("damage"), hit_direction, knockback_amount)
 			
 func _on_airsword_area_entered(area: Node2D) -> void:
 	if is_airattacking and area.has_method("take_damage"):
@@ -489,12 +489,12 @@ func activate_low_gravity(duration: float):
 	print("Low gravity activated")
 	
 	skele.modulate = Color(0.0, 0.532, 0.98, 1.0)
-	await get_tree().create_timer(duration - 2).timeout
+	await get_tree().create_timer(duration - 2, false).timeout
 	
 	var tween = create_tween()
 	tween.tween_property(skele, "modulate", Color(1, 1, 1), 2.0)
 	
-	await get_tree().create_timer(2).timeout
+	await get_tree().create_timer(2, false).timeout
 	gravity_multiplier = normal_gravity_multiplier
 	low_gravity_active = false
 	

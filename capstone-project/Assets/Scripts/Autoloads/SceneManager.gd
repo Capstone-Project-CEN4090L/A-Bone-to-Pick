@@ -61,6 +61,11 @@ func play_music() -> void:
 func stop_music() -> void:
 	$TitleMusic.stop()
 	world_music.stop()
+	$LeadIn.stop()
+
+func restart_music() -> void:
+	$TitleMusic.stop()
+	world_music.stop()
 	await get_tree().create_timer(2.0).timeout
 	$TitleMusic.volume_db = -20
 	$TitleMusic.play()
