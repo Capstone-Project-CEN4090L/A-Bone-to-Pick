@@ -34,5 +34,6 @@ disabled = true
 
 [node name="sfx" type="AudioStreamPlayer2D" parent="." unique_id=796110654]
 volume_db = -15.0
+bus = &"SFX"
 
 [connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]

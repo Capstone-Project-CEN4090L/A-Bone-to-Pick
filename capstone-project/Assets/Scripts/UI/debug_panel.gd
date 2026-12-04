@@ -7,9 +7,15 @@ const UNLOCKS := {
 	"has_double_jump": "Double Jump",
 	"has_air_attack": "Air Attack",
 }
+const STAT_BOOSTS := {
+	"damage": ["Damage Boost", 1.5],
+	"invincibility": ["Invincibility Boost", 2.0],
+}
 
 var panel: PanelContainer
 var unlock_toggles: Dictionary = {}
+var boost_toggles: Dictionary = {}
+
 
 
 func _ready() -> void:
@@ -43,7 +49,14 @@ func _build_ui() -> void:
 		toggle.toggled.connect(func(on: bool): SaveManager.set_player_value(key, on))
 		vbox.add_child(toggle)
 		unlock_toggles[key] = toggle
-
+	
+	for key in STAT_BOOSTS:
+		var toggle := CheckButton.new()
+		toggle.text = STAT_BOOSTS[key][0]
+		toggle.focus_mode = Control.FOCUS_NONE
+		toggle.toggled.connect(func(on: bool): _set_boost(key, on))
+		vbox.add_child(toggle)
+		boost_toggles[key] = toggle
 	vbox.add_child(HSeparator.new())
 	_add_button(vbox, "Full Heal", _full_heal)
 	_add_button(vbox, "Save Here", _save_here)
@@ -72,6 +85,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _open() -> void:
 	for key in unlock_toggles:
 		unlock_toggles[key].set_pressed_no_signal(bool(SaveManager.get_player_value(key, false)))
+	var start: Dictionary = SaveManager.get_default_state()["player"]
+	for key in boost_toggles:
+		boost_toggles[key].set_pressed_no_signal(SaveManager.get_player_value(key) > start[key])
 	panel.visible = true
 	get_tree().paused = true
 
@@ -96,8 +112,7 @@ func _save_here() -> void:
 	var player = _get_player()
 	if player == null:
 		return
-	SaveManager.set_debug_checkpoint(get_tree().current_scene.scene_file_path, player.global_position)
-	SaveManager.save_game()
+	SaveManager.save_at_position(player.global_position)
 
 
 func _load_save() -> void:
@@ -120,3 +135,11 @@ func _kill_player() -> void:
 		return
 	_close()  # unpause first so the death animation and respawn play normally
 	player.die()
+
+#Sets a stat to its boosted value (on) or its starting value (off).
+func _set_boost(key: String, on: bool) -> void:
+	var start = SaveManager.get_default_state()["player"][key]
+	var value = start * STAT_BOOSTS[key][1] if on else start
+	if start is int:
+		value = roundi(value)  #keep damage a whole number like the real pickup
+	SaveManager.set_player_value(key, value)

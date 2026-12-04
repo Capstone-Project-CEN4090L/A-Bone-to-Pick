@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://o4unxw8xh22k" path="res://Assets/Sprites/tag/placeholder_boss.png" id="1_6rgrk"]
 [ext_resource type="Texture2D" uid="uid://dyqs11vlm4buv" path="res://Assets/Sprites/boss/bosssheet.png" id="2_rx0ty"]
 [ext_resource type="Texture2D" uid="uid://bwbjskfwgnisv" path="res://Assets/Sprites/boss/bosswindup.png" id="3_mlxfd"]
+[ext_resource type="AudioStream" uid="uid://bs3lc5ca1fq1h" path="res://Assets/Sounds/music/BossRoom.mp3" id="5_jcdpe"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mlxfd"]
 atlas = ExtResource("2_rx0ty")
@@ -93,9 +94,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_biyew"]
-radius = 39.0
-height = 156.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rr4bj"]
+size = Vector2(65, 158)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_biyew"]
 size = Vector2(62.00001, 131.60002)
@@ -104,23 +104,23 @@ size = Vector2(62.00001, 131.60002)
 size = Vector2(146.00002, 76.85716)
 
 [node name="Boss" type="CharacterBody2D" unique_id=1590839454 groups=["boss"]]
+process_mode = 1
 z_index = -1
 scale = Vector2(3.5, 3.5)
 collision_layer = 8
 script = ExtResource("1_2f6fd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1323415633]
+z_index = 1
 position = Vector2(-20.285713, -69.428566)
 scale = Vector2(0.99999994, 0.99999994)
 sprite_frames = SubResource("SpriteFrames_biyew")
-animation = &"boss_spikes"
-frame = 3
-frame_progress = 1.0
+animation = &"boss_death"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1721739944]
-position = Vector2(-8.857143, -48.000004)
-scale = Vector2(1.5055264, 1.5055264)
-shape = SubResource("CapsuleShape2D_biyew")
+position = Vector2(-8.14285, -44.07817)
+scale = Vector2(1.5055261, 1.5055261)
+shape = SubResource("RectangleShape2D_rr4bj")
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=654166267]
 position = Vector2(-4.857143, -48.000004)
@@ -141,5 +141,18 @@ shape = SubResource("RectangleShape2D_kd4fp")
 disabled = true
 
 [node name="sfx" type="AudioStreamPlayer2D" parent="." unique_id=1669655400]
+volume_db = 5.0
+bus = &"SFX"
+
+[node name="sfx2" type="AudioStreamPlayer2D" parent="." unique_id=848832103]
+scale = Vector2(0.99999994, 0.99999994)
+volume_db = 5.0
+bus = &"SFX"
+
+[node name="BossMusic" type="AudioStreamPlayer" parent="." unique_id=2115892523]
+stream = ExtResource("5_jcdpe")
+volume_db = -30.0
+autoplay = true
+bus = &"Music"
 
 [connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]

@@ -645,18 +645,23 @@ size = Vector2(117.47458, 15.693391)
 size = Vector2(55.282158, 53.965916)
 
 [node name="Player" type="CharacterBody2D" unique_id=1833664872 groups=["player"]]
+z_index = 1
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_sgob1")
 
 [node name="bgmusic" type="AudioStreamPlayer2D" parent="." unique_id=130236485]
 volume_db = -5.0
+bus = &"Music"
 
 [node name="sfx" type="AudioStreamPlayer2D" parent="." unique_id=1010535345]
+bus = &"SFX"
 
 [node name="fall" type="AudioStreamPlayer2D" parent="." unique_id=1943448161]
+bus = &"SFX"
 
 [node name="boost" type="AudioStreamPlayer2D" parent="." unique_id=1319039821]
+bus = &"SFX"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1946299936]
 offset = Vector2(0, -10)
@@ -678,13 +683,9 @@ sprite_frames = SubResource("SpriteFrames_c3tg1")
 animation = &"attack"
 autoplay = "idle"
 
-[node name="muzzle" type="Marker2D" parent="AgentAnimator/AnimatedSprite2D" unique_id=2028461270]
-position = Vector2(18, 1)
-scale = Vector2(1.194435, 1.194435)
-
 [node name="sword" type="Area2D" parent="AgentAnimator/AnimatedSprite2D" unique_id=202625595]
 position = Vector2(11, 6)
-scale = Vector2(3.0389552, 3.0389552)
+scale = Vector2(1, 3.039)
 collision_layer = 0
 collision_mask = 10
 
