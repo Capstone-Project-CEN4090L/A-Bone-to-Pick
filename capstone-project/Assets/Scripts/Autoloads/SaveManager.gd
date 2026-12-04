@@ -6,6 +6,8 @@ extends Node
 # The main menu "Continue" calls load_game(), then asks SceneManager
 # to load the level stored in game_state["last_checkpoint"].
 
+signal player_value_changed(key: String, value)
+
 const POSITION_CHECKPOINT_ID := "__position__"
 const SAVE_PATH := "user://save.json"
 const SETTINGS_PATH := "user://settings.cfg"
@@ -68,6 +70,7 @@ func new_game() -> void:
 
 func set_player_value(key: String, value) -> void:
 	game_state["player"][key] = value
+	player_value_changed.emit(key, value)
 
 
 func get_player_value(key: String, default_value = null):
