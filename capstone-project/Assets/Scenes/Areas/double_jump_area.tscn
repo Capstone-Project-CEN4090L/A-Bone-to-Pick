@@ -206,6 +206,7 @@ tile_size = Vector2i(155, 155)
 sources/0 = SubResource("TileSetScenesCollectionSource_iswh2")
 
 [sub_resource type="LabelSettings" id="LabelSettings_awa62"]
+line_spacing = -18.0
 font = ExtResource("7_ql8fm")
 font_size = 30
 
@@ -271,5 +272,3 @@ text = "Press C
 to attack!"
 label_settings = SubResource("LabelSettings_awa62")
 horizontal_alignment = 1
-
-[connection signal="body_entered" from="tile1_main/mushrooms/@Area2D@30619" to="tile1_main/mushrooms/@Area2D@30619" method="_on_body_entered"]

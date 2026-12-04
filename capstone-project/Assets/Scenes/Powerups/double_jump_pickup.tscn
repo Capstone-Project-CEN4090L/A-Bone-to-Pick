@@ -9,6 +9,7 @@
 size = Vector2(128, 128)
 
 [sub_resource type="LabelSettings" id="LabelSettings_jd7ed"]
+line_spacing = -18.0
 font = ExtResource("4_64qj5")
 font_size = 50
 
@@ -29,7 +30,6 @@ texture = ExtResource("2_jupke")
 shape = SubResource("RectangleShape2D_biyew")
 
 [node name="Label" type="Label" parent="." unique_id=1638682792]
-visible = false
 offset_left = -326.0
 offset_top = -132.0
 offset_right = 328.0

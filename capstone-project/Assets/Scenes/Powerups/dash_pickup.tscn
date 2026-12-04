@@ -9,6 +9,7 @@
 size = Vector2(140, 128)
 
 [sub_resource type="LabelSettings" id="LabelSettings_4l66t"]
+line_spacing = -18.0
 font = ExtResource("4_437oa")
 font_size = 50
 

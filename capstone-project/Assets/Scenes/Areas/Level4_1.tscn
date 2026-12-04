@@ -188,6 +188,7 @@ scenes/1/scene = ExtResource("12_in4h2")
 sources/0 = SubResource("TileSetScenesCollectionSource_5jqy6")
 
 [sub_resource type="LabelSettings" id="LabelSettings_pnyft"]
+line_spacing = -18.0
 font = ExtResource("15_tnosf")
 font_size = 40
 
