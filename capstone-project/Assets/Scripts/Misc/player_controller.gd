@@ -160,7 +160,7 @@ func _physics_process(delta: float) -> void:
 
 	# Refreshes jump, double jump and dash upon touching the ground
 	if is_on_floor():
-		if !low_gravity_active:
+		if !low_gravity_active and !invincible:
 			skele.modulate = Color(1.0, 1.0, 1.0, 1.0)
 		can_jump = true
 		can_doublejump = true
