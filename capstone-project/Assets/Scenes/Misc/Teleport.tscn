@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://qiab6c5cvjws"]
+
+[ext_resource type="Script" uid="uid://npvbw0i28elv" path="res://Assets/Scripts/Misc/teleport.gd" id="1_af6ao"]
+[ext_resource type="Texture2D" uid="uid://ckb1l88twriya" path="res://Assets/Sprites/teleport/tp1.png" id="2_kq4mj"]
+[ext_resource type="Texture2D" uid="uid://cs3g4utw4extx" path="res://Assets/Sprites/teleport/tp2.png" id="3_li2f3"]
+[ext_resource type="FontFile" uid="uid://baqd61fypdtw4" path="res://Assets/Fonts/GermaniaOne-Regular.ttf" id="4_li2f3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1iifl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_kq4mj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_li2f3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xs66f"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dt7xw"]
+font = ExtResource("4_li2f3")
+font_size = 40
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="Area2D" type="Area2D" unique_id=349261333]
+collision_mask = 5
+script = ExtResource("1_af6ao")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=591221093]
+sprite_frames = SubResource("SpriteFrames_1iifl")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.9283895
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=243345464]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_xs66f")
+
+[node name="Prompt" type="Label" parent="." unique_id=1242856646]
+offset_left = -30.0
+offset_top = -35.0
+offset_right = 271.0
+offset_bottom = 12.0
+scale = Vector2(0.2, 0.2)
+text = "Press 'E' to teleport"
+label_settings = SubResource("LabelSettings_dt7xw")

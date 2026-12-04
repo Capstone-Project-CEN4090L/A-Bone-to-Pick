@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1590px" height="900px" viewBox="0 0 1590 900" content="&lt;mxfile host=&quot;app.diagrams.net&quot;&gt;&lt;diagram name=&quot;Class Diagram (current)&quot; id=&quot;classdiag-final&quot;&gt;&lt;mxGraphModel dx=&quot;1400&quot; dy=&quot;800&quot; grid=&quot;1&quot; gridSize=&quot;10&quot; guides=&quot;1&quot; tooltips=&quot;1&quot; connect=&quot;1&quot; arrows=&quot;1&quot; fold=&quot;1&quot; page=&quot;1&quot; pageScale=&quot;1&quot; pageWidth=&quot;1590&quot; pageHeight=&quot;900&quot; math=&quot;0&quot; shadow=&quot;0&quot;&gt;&lt;root&gt;&lt;mxCell id=&quot;0&quot; /&gt;&lt;mxCell id=&quot;1&quot; parent=&quot;0&quot; /&gt;&lt;mxCell id=&quot;f-ui&quot; value=&quot;UI&quot; style=&quot;rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;strokeColor=#666666;fontColor=#333333;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;10&quot; y=&quot;10&quot; width=&quot;380&quot; height=&quot;560&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;f-auto&quot; value=&quot;Autoloads (singletons)&quot; style=&quot;rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;strokeColor=#666666;fontColor=#333333;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;400&quot; y=&quot;10&quot; width=&quot;710&quot; height=&quot;240&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;f-world&quot; value=&quot;World scene (Node2D): all levels in one scene   +   boss_test_arena (separate scene)&quot; style=&quot;rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;verticalAlign=bottom;spacingBottom=4;align=left;spacingLeft=8;fontStyle=1;strokeColor=#666666;fontColor=#333333;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;400&quot; y=&quot;268&quot; width=&quot;1180&quot; height=&quot;622&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;f-obs&quot; value=&quot;Obstacles (Area2D)&quot; style=&quot;rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;strokeColor=#666666;fontColor=#333333;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;790&quot; y=&quot;290&quot; width=&quot;250&quot; height=&quot;175&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;f-pick&quot; value=&quot;Pickups (Area2D)&quot; style=&quot;rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;strokeColor=#666666;fontColor=#333333;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;1300&quot; y=&quot;290&quot; width=&quot;260&quot; height=&quot;215&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;f-enemy&quot; value=&quot;Enemies (CharacterBody2D)&quot; style=&quot;rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;strokeColor=#666666;fontColor=#333333;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;420&quot; y=&quot;560&quot; width=&quot;1140&quot; height=&quot;290&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;mm&quot; value=&quot;MainMenu&amp;lt;div&amp;gt;------------&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;-_on_new_game_button_pressed()&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;-_on_resume_game_button_pressed()&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;-_on_options_button_pressed()&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;-_on_quit_button_pressed()&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;30&quot; y=&quot;45&quot; width=&quot;340&quot; height=&quot;98&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;uil&quot; value=&quot;UILayer (autoload)&amp;lt;div&amp;gt;------------&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;UI_root : CanvasLayer&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;pause_menu : CanvasLayer&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+set_gameplay_ui(enabled)&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;70&quot; y=&quot;190&quot; width=&quot;260&quot; height=&quot;84&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;hud&quot; value=&quot;Hud (UI_root)&amp;lt;div&amp;gt;------------&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+update_health(&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;current, maximum)&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;30&quot; y=&quot;330&quot; width=&quot;150&quot; height=&quot;70&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;pm&quot; value=&quot;PauseMenu&amp;lt;div&amp;gt;------------&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;can_pause : bool&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+open_menu()&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+close_menu()&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+show_page(page)&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+quit_to_menu()&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;195&quot; y=&quot;330&quot; width=&quot;175&quot; height=&quot;113&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;scm&quot; value=&quot;SceneManager&amp;lt;div&amp;gt;------------&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;pending_spawn_id : String&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+go_to(path, spawn_id)&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+die_fade(path, spawn_id)&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;420&quot; y=&quot;100&quot; width=&quot;210&quot; height=&quot;84&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;svm&quot; value=&quot;SaveManager&amp;lt;div&amp;gt;------------&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;game_state : Dictionary&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+new_game()&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+get/set_player_value(key, value)&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+get/set_flag(name, value)&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+set_checkpoint(id, scene_path)&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+save_game()&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+load_game() : bool&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;660&quot; y=&quot;40&quot; width=&quot;260&quot; height=&quot;142&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;tpm&quot; value=&quot;TeleportManager&amp;lt;div&amp;gt;------------&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;next_spawn_id : String&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;940&quot; y=&quot;60&quot; width=&quot;150&quot; height=&quot;55&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;pl&quot; value=&quot;Player&amp;lt;div&amp;gt;------------&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;health, max_health : int&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;signal health_changed(current, max)&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+take_damage(amount, hit_direction)&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+set_health(value)&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+die()&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+activate_low_gravity(duration)&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;480&quot; y=&quot;310&quot; width=&quot;260&quot; height=&quot;127&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;mu&quot; value=&quot;Mushroom&amp;lt;div&amp;gt;------------&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+bounce()&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;810&quot; y=&quot;325&quot; width=&quot;210&quot; height=&quot;55&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;sp&quot; value=&quot;Spikes&amp;lt;div&amp;gt;------------&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;-_on_body_entered(body)&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;810&quot; y=&quot;395&quot; width=&quot;210&quot; height=&quot;55&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;ss&quot; value=&quot;SaveStation&amp;lt;div&amp;gt;------------&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;checkpoint_id : String&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+rest()&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;1070&quot; y=&quot;300&quot; width=&quot;200&quot; height=&quot;70&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;tp&quot; value=&quot;Teleport&amp;lt;div&amp;gt;------------&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;destination_spawn_id : String&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;destination_scene : String&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+teleport()&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;1070&quot; y=&quot;400&quot; width=&quot;200&quot; height=&quot;84&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;pk&quot; value=&quot;Ability / Stat Pickups&amp;lt;div&amp;gt;(save the game on pickup)&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;------------&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;Dash, DoubleJump, AirAttack&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;Health, Damage, Invincibility&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;-_on_body_entered(body)&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;1315&quot; y=&quot;320&quot; width=&quot;230&quot; height=&quot;98&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;plg&quot; value=&quot;LowGravityPickup&amp;lt;div&amp;gt;------------&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;duration : float&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;1315&quot; y=&quot;435&quot; width=&quot;230&quot; height=&quot;55&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;dmg&quot; value=&quot;«interface» Damageable&amp;lt;div&amp;gt;------------&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+take_damage(amount, hit_direction, knockback)&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;620&quot; y=&quot;590&quot; width=&quot;300&quot; height=&quot;55&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;ben&quot; value=&quot;Basic Enemies&amp;lt;div&amp;gt;Bulky (goblin), Pouncer (frog), Flying (bat)&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;------------&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+take_damage(...)&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+apply_knockback(dir, amount)&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+die()&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;470&quot; y=&quot;700&quot; width=&quot;300&quot; height=&quot;98&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;bos&quot; value=&quot;Boss&amp;lt;div&amp;gt;------------&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;max_health = 240&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+dash()&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+jump()&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+summon_spikes()&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+take_damage(...)&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+die()&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;800&quot; y=&quot;700&quot; width=&quot;240&quot; height=&quot;127&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;bsp&quot; value=&quot;BossSpike&amp;lt;div&amp;gt;------------&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+fall()&amp;lt;/div&amp;gt;&amp;lt;div&amp;gt;+fast_fall()&amp;lt;/div&amp;gt;&quot; style=&quot;rounded=1;whiteSpace=wrap;html=1;arcSize=8;&quot; vertex=&quot;1&quot; parent=&quot;1&quot;&gt;&lt;mxGeometry x=&quot;1100&quot; y=&quot;700&quot; width=&quot;150&quot; height=&quot;70&quot; as=&quot;geometry&quot; /&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;c-hud&quot; value=&quot;&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=diamondThin;endFill=1;endSize=14;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.1346;entryY=1.0000;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;hud&quot; target=&quot;uil&quot;&gt;&lt;mxGeometry x=&quot;0.000&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;c-pm&quot; value=&quot;&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=diamondThin;endFill=1;endSize=14;exitX=0.4971;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.8154;entryY=1.0000;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;pm&quot; target=&quot;uil&quot;&gt;&lt;mxGeometry x=&quot;0.000&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;e-mm-uil&quot; value=&quot;set_gameplay_ui()&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;mm&quot; target=&quot;uil&quot;&gt;&lt;mxGeometry x=&quot;0.000&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;e-mm-svm&quot; value=&quot;new_game() / load_game()&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;exitX=1.0000;exitY=0.2551;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.2113;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;mm&quot; target=&quot;svm&quot;&gt;&lt;mxGeometry x=&quot;0.000&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;e-mm-scm&quot; value=&quot;die_fade()&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;exitX=1.0000;exitY=0.8163;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.2976;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;mm&quot; target=&quot;scm&quot;&gt;&lt;mxGeometry x=&quot;0.000&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;e-pm-scm&quot; value=&quot;go_to(main_menu)&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;exitX=1.0000;exitY=0.2655;exitDx=0;exitDy=0;entryX=0.0952;entryY=1.0000;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;pm&quot; target=&quot;scm&quot;&gt;&lt;mxGeometry x=&quot;0.400&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;440&quot; y=&quot;360&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;e-pl-scm&quot; value=&quot;die_fade()&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;exitX=0.3077;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.6667;entryY=1.0000;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;pl&quot; target=&quot;scm&quot;&gt;&lt;mxGeometry x=&quot;0.000&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;e-pl-svm&quot; value=&quot;get/set_player_value()&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;exitX=0.8462;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.1538;entryY=1.0000;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;pl&quot; target=&quot;svm&quot;&gt;&lt;mxGeometry x=&quot;0.000&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;e-pl-hud&quot; value=&quot;health_changed → update_health()&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;exitX=0.0769;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;pl&quot; target=&quot;hud&quot;&gt;&lt;mxGeometry x=&quot;-0.100&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;500&quot; y=&quot;520&quot; /&gt;&lt;mxPoint x=&quot;105&quot; y=&quot;520&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;e-pl-mu&quot; value=&quot;bounce()&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;exitX=1.0000;exitY=0.3307;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.4909;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;pl&quot; target=&quot;mu&quot;&gt;&lt;mxGeometry x=&quot;0.000&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;e-sp-pl&quot; value=&quot;die()&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;exitX=0.0000;exitY=0.4909;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.8819;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;sp&quot; target=&quot;pl&quot;&gt;&lt;mxGeometry x=&quot;0.000&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;e-ss-svm&quot; value=&quot;set_checkpoint() / save_game()&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.7042;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ss&quot; target=&quot;svm&quot;&gt;&lt;mxGeometry x=&quot;0.240&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;1170&quot; y=&quot;140&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;e-tp-tpm&quot; value=&quot;next_spawn_id&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;exitX=1.0000;exitY=0.4762;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.5091;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;tp&quot; target=&quot;tpm&quot;&gt;&lt;mxGeometry x=&quot;-0.100&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;1285&quot; y=&quot;440&quot; /&gt;&lt;mxPoint x=&quot;1285&quot; y=&quot;88&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;e-pk-svm&quot; value=&quot;set_player_value() / set_flag() / save_game()&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.5385;entryY=0.0000;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;pk&quot; target=&quot;svm&quot;&gt;&lt;mxGeometry x=&quot;0.100&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;1430&quot; y=&quot;25&quot; /&gt;&lt;mxPoint x=&quot;800&quot; y=&quot;25&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;e-plg-pl&quot; value=&quot;activate_low_gravity()&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.9231;entryY=1.0000;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;plg&quot; target=&quot;pl&quot;&gt;&lt;mxGeometry x=&quot;-0.100&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;Array as=&quot;points&quot;&gt;&lt;mxPoint x=&quot;1430&quot; y=&quot;530&quot; /&gt;&lt;mxPoint x=&quot;720&quot; y=&quot;530&quot; /&gt;&lt;/Array&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;e-en-pl&quot; value=&quot;take_damage()&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;exitX=0.1404;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.3846;entryY=1.0000;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;f-enemy&quot; target=&quot;pl&quot;&gt;&lt;mxGeometry x=&quot;0.000&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;e-pl-dmg&quot; value=&quot;attacks&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;exitX=0.7692;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.2000;entryY=0.0000;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;pl&quot; target=&quot;dmg&quot;&gt;&lt;mxGeometry x=&quot;-0.400&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;r-ben&quot; value=&quot;&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.6000;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.1000;entryY=1.0000;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;ben&quot; target=&quot;dmg&quot;&gt;&lt;mxGeometry x=&quot;0.000&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;r-bos&quot; value=&quot;&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.3333;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.8667;entryY=1.0000;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;bos&quot; target=&quot;dmg&quot;&gt;&lt;mxGeometry x=&quot;0.000&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;mxCell id=&quot;e-bos-bsp&quot; value=&quot;fall()&quot; style=&quot;edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;endArrow=block;endFill=1;exitX=1.0000;exitY=0.4724;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.8571;entryDx=0;entryDy=0;labelBackgroundColor=#ffffff;fontSize=11;&quot; edge=&quot;1&quot; parent=&quot;1&quot; source=&quot;bos&quot; target=&quot;bsp&quot;&gt;&lt;mxGeometry x=&quot;0.000&quot; relative=&quot;1&quot; as=&quot;geometry&quot;&gt;&lt;/mxGeometry&gt;&lt;/mxCell&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;&lt;/diagram&gt;&lt;/mxfile&gt;">
+<rect fill="#ffffff" width="100%" height="100%" x="0" y="0"/>
+<g font-family="Helvetica, Arial, 'Liberation Sans', sans-serif">
+<rect x="10.5" y="10.5" width="380" height="560" fill="none" stroke="#666666" stroke-dasharray="3 3"/>
+<text x="20" y="29" fill="#333333" font-size="12px" font-weight="bold">UI</text>
+<rect x="400.5" y="10.5" width="710" height="240" fill="none" stroke="#666666" stroke-dasharray="3 3"/>
+<text x="410" y="29" fill="#333333" font-size="12px" font-weight="bold">Autoloads (singletons)</text>
+<rect x="400.5" y="268.5" width="1180" height="622" fill="none" stroke="#666666" stroke-dasharray="3 3"/>
+<text x="410" y="882" fill="#333333" font-size="12px" font-weight="bold">World scene (Node2D): all levels in one scene   +   boss_test_arena (separate scene)</text>
+<rect x="790.5" y="290.5" width="250" height="175" fill="none" stroke="#666666" stroke-dasharray="3 3"/>
+<text x="800" y="309" fill="#333333" font-size="12px" font-weight="bold">Obstacles (Area2D)</text>
+<rect x="1300.5" y="290.5" width="260" height="215" fill="none" stroke="#666666" stroke-dasharray="3 3"/>
+<text x="1310" y="309" fill="#333333" font-size="12px" font-weight="bold">Pickups (Area2D)</text>
+<rect x="420.5" y="560.5" width="1140" height="290" fill="none" stroke="#666666" stroke-dasharray="3 3"/>
+<text x="430" y="579" fill="#333333" font-size="12px" font-weight="bold">Enemies (CharacterBody2D)</text>
+<rect x="30.5" y="45.5" width="340" height="98" rx="7.8" ry="7.8" fill="#ffffff" stroke="#000000"/>
+<text x="200.0" font-size="12px" text-anchor="middle" fill="#000000">
+<tspan x="200.0" y="62.0">MainMenu</tspan>
+<tspan x="200.0" y="76.4">------------</tspan>
+<tspan x="200.0" y="90.8">-_on_new_game_button_pressed()</tspan>
+<tspan x="200.0" y="105.2">-_on_resume_game_button_pressed()</tspan>
+<tspan x="200.0" y="119.6">-_on_options_button_pressed()</tspan>
+<tspan x="200.0" y="134.0">-_on_quit_button_pressed()</tspan>
+</text>
+<rect x="70.5" y="190.5" width="260" height="84" rx="6.7" ry="6.7" fill="#ffffff" stroke="#000000"/>
+<text x="200.0" font-size="12px" text-anchor="middle" fill="#000000">
+<tspan x="200.0" y="207.2">UILayer (autoload)</tspan>
+<tspan x="200.0" y="221.6">------------</tspan>
+<tspan x="200.0" y="236.0">UI_root : CanvasLayer</tspan>
+<tspan x="200.0" y="250.4">pause_menu : CanvasLayer</tspan>
+<tspan x="200.0" y="264.8">+set_gameplay_ui(enabled)</tspan>
+</text>
+<rect x="30.5" y="330.5" width="150" height="70" rx="5.6" ry="5.6" fill="#ffffff" stroke="#000000"/>
+<text x="105.0" font-size="12px" text-anchor="middle" fill="#000000">
+<tspan x="105.0" y="347.4">Hud (UI_root)</tspan>
+<tspan x="105.0" y="361.8">------------</tspan>
+<tspan x="105.0" y="376.2">+update_health(</tspan>
+<tspan x="105.0" y="390.6">current, maximum)</tspan>
+</text>
+<rect x="195.5" y="330.5" width="175" height="113" rx="9.0" ry="9.0" fill="#ffffff" stroke="#000000"/>
+<text x="282.5" font-size="12px" text-anchor="middle" fill="#000000">
+<tspan x="282.5" y="347.3">PauseMenu</tspan>
+<tspan x="282.5" y="361.7">------------</tspan>
+<tspan x="282.5" y="376.1">can_pause : bool</tspan>
+<tspan x="282.5" y="390.5">+open_menu()</tspan>
+<tspan x="282.5" y="404.9">+close_menu()</tspan>
+<tspan x="282.5" y="419.3">+show_page(page)</tspan>
+<tspan x="282.5" y="433.7">+quit_to_menu()</tspan>
+</text>
+<rect x="420.5" y="100.5" width="210" height="84" rx="6.7" ry="6.7" fill="#ffffff" stroke="#000000"/>
+<text x="525.0" font-size="12px" text-anchor="middle" fill="#000000">
+<tspan x="525.0" y="117.2">SceneManager</tspan>
+<tspan x="525.0" y="131.6">------------</tspan>
+<tspan x="525.0" y="146.0">pending_spawn_id : String</tspan>
+<tspan x="525.0" y="160.4">+go_to(path, spawn_id)</tspan>
+<tspan x="525.0" y="174.8">+die_fade(path, spawn_id)</tspan>
+</text>
+<rect x="660.5" y="40.5" width="260" height="142" rx="11.4" ry="11.4" fill="#ffffff" stroke="#000000"/>
+<text x="790.0" font-size="12px" text-anchor="middle" fill="#000000">
+<tspan x="790.0" y="57.4">SaveManager</tspan>
+<tspan x="790.0" y="71.8">------------</tspan>
+<tspan x="790.0" y="86.2">game_state : Dictionary</tspan>
+<tspan x="790.0" y="100.6">+new_game()</tspan>
+<tspan x="790.0" y="115.0">+get/set_player_value(key, value)</tspan>
+<tspan x="790.0" y="129.4">+get/set_flag(name, value)</tspan>
+<tspan x="790.0" y="143.8">+set_checkpoint(id, scene_path)</tspan>
+<tspan x="790.0" y="158.2">+save_game()</tspan>
+<tspan x="790.0" y="172.6">+load_game() : bool</tspan>
+</text>
+<rect x="940.5" y="60.5" width="150" height="55" rx="4.4" ry="4.4" fill="#ffffff" stroke="#000000"/>
+<text x="1015.0" font-size="12px" text-anchor="middle" fill="#000000">
+<tspan x="1015.0" y="77.1">TeleportManager</tspan>
+<tspan x="1015.0" y="91.5">------------</tspan>
+<tspan x="1015.0" y="105.9">next_spawn_id : String</tspan>
+</text>
+<rect x="480.5" y="310.5" width="260" height="127" rx="10.2" ry="10.2" fill="#ffffff" stroke="#000000"/>
+<text x="610.0" font-size="12px" text-anchor="middle" fill="#000000">
+<tspan x="610.0" y="327.1">Player</tspan>
+<tspan x="610.0" y="341.5">------------</tspan>
+<tspan x="610.0" y="355.9">health, max_health : int</tspan>
+<tspan x="610.0" y="370.3">signal health_changed(current, max)</tspan>
+<tspan x="610.0" y="384.7">+take_damage(amount, hit_direction)</tspan>
+<tspan x="610.0" y="399.1">+set_health(value)</tspan>
+<tspan x="610.0" y="413.5">+die()</tspan>
+<tspan x="610.0" y="427.9">+activate_low_gravity(duration)</tspan>
+</text>
+<rect x="810.5" y="325.5" width="210" height="55" rx="4.4" ry="4.4" fill="#ffffff" stroke="#000000"/>
+<text x="915.0" font-size="12px" text-anchor="middle" fill="#000000">
+<tspan x="915.0" y="342.1">Mushroom</tspan>
+<tspan x="915.0" y="356.5">------------</tspan>
+<tspan x="915.0" y="370.9">+bounce()</tspan>
+</text>
+<rect x="810.5" y="395.5" width="210" height="55" rx="4.4" ry="4.4" fill="#ffffff" stroke="#000000"/>
+<text x="915.0" font-size="12px" text-anchor="middle" fill="#000000">
+<tspan x="915.0" y="412.1">Spikes</tspan>
+<tspan x="915.0" y="426.5">------------</tspan>
+<tspan x="915.0" y="440.9">-_on_body_entered(body)</tspan>
+</text>
+<rect x="1070.5" y="300.5" width="200" height="70" rx="5.6" ry="5.6" fill="#ffffff" stroke="#000000"/>
+<text x="1170.0" font-size="12px" text-anchor="middle" fill="#000000">
+<tspan x="1170.0" y="317.4">SaveStation</tspan>
+<tspan x="1170.0" y="331.8">------------</tspan>
+<tspan x="1170.0" y="346.2">checkpoint_id : String</tspan>
+<tspan x="1170.0" y="360.6">+rest()</tspan>
+</text>
+<rect x="1070.5" y="400.5" width="200" height="84" rx="6.7" ry="6.7" fill="#ffffff" stroke="#000000"/>
+<text x="1170.0" font-size="12px" text-anchor="middle" fill="#000000">
+<tspan x="1170.0" y="417.2">Teleport</tspan>
+<tspan x="1170.0" y="431.6">------------</tspan>
+<tspan x="1170.0" y="446.0">destination_spawn_id : String</tspan>
+<tspan x="1170.0" y="460.4">destination_scene : String</tspan>
+<tspan x="1170.0" y="474.8">+teleport()</tspan>
+</text>
+<rect x="1315.5" y="320.5" width="230" height="98" rx="7.8" ry="7.8" fill="#ffffff" stroke="#000000"/>
+<text x="1430.0" font-size="12px" text-anchor="middle" fill="#000000">
+<tspan x="1430.0" y="337.0">Ability / Stat Pickups</tspan>
+<tspan x="1430.0" y="351.4">(save the game on pickup)</tspan>
+<tspan x="1430.0" y="365.8">------------</tspan>
+<tspan x="1430.0" y="380.2">Dash, DoubleJump, AirAttack</tspan>
+<tspan x="1430.0" y="394.6">Health, Damage, Invincibility</tspan>
+<tspan x="1430.0" y="409.0">-_on_body_entered(body)</tspan>
+</text>
+<rect x="1315.5" y="435.5" width="230" height="55" rx="4.4" ry="4.4" fill="#ffffff" stroke="#000000"/>
+<text x="1430.0" font-size="12px" text-anchor="middle" fill="#000000">
+<tspan x="1430.0" y="452.1">LowGravityPickup</tspan>
+<tspan x="1430.0" y="466.5">------------</tspan>
+<tspan x="1430.0" y="480.9">duration : float</tspan>
+</text>
+<rect x="620.5" y="590.5" width="300" height="55" rx="4.4" ry="4.4" fill="#ffffff" stroke="#000000"/>
+<text x="770.0" font-size="12px" text-anchor="middle" fill="#000000">
+<tspan x="770.0" y="607.1">«interface» Damageable</tspan>
+<tspan x="770.0" y="621.5">------------</tspan>
+<tspan x="770.0" y="635.9">+take_damage(amount, hit_direction, knockback)</tspan>
+</text>
+<rect x="470.5" y="700.5" width="300" height="98" rx="7.8" ry="7.8" fill="#ffffff" stroke="#000000"/>
+<text x="620.0" font-size="12px" text-anchor="middle" fill="#000000">
+<tspan x="620.0" y="717.0">Basic Enemies</tspan>
+<tspan x="620.0" y="731.4">Bulky (goblin), Pouncer (frog), Flying (bat)</tspan>
+<tspan x="620.0" y="745.8">------------</tspan>
+<tspan x="620.0" y="760.2">+take_damage(...)</tspan>
+<tspan x="620.0" y="774.6">+apply_knockback(dir, amount)</tspan>
+<tspan x="620.0" y="789.0">+die()</tspan>
+</text>
+<rect x="800.5" y="700.5" width="240" height="127" rx="10.2" ry="10.2" fill="#ffffff" stroke="#000000"/>
+<text x="920.0" font-size="12px" text-anchor="middle" fill="#000000">
+<tspan x="920.0" y="717.1">Boss</tspan>
+<tspan x="920.0" y="731.5">------------</tspan>
+<tspan x="920.0" y="745.9">max_health = 240</tspan>
+<tspan x="920.0" y="760.3">+dash()</tspan>
+<tspan x="920.0" y="774.7">+jump()</tspan>
+<tspan x="920.0" y="789.1">+summon_spikes()</tspan>
+<tspan x="920.0" y="803.5">+take_damage(...)</tspan>
+<tspan x="920.0" y="817.9">+die()</tspan>
+</text>
+<rect x="1100.5" y="700.5" width="150" height="70" rx="5.6" ry="5.6" fill="#ffffff" stroke="#000000"/>
+<text x="1175.0" font-size="12px" text-anchor="middle" fill="#000000">
+<tspan x="1175.0" y="717.4">BossSpike</tspan>
+<tspan x="1175.0" y="731.8">------------</tspan>
+<tspan x="1175.0" y="746.2">+fall()</tspan>
+<tspan x="1175.0" y="760.6">+fast_fall()</tspan>
+</text>
+<path d="M 105 330 L 105 274" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 105.00 274.00 L 109.00 281.00 L 105.00 288.00 L 101.00 281.00 Z" fill="#000" stroke="#000"/>
+<path d="M 282 330 L 282 274" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 282.00 274.00 L 286.00 281.00 L 282.00 288.00 L 278.00 281.00 Z" fill="#000" stroke="#000"/>
+<path d="M 200 143 L 200 190" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 200.00 190.00 L 196.00 181.00 L 204.00 181.00 Z" fill="#000" stroke="#000"/>
+<path d="M 370 70 L 660 70" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 660.00 70.00 L 651.00 74.00 L 651.00 66.00 Z" fill="#000" stroke="#000"/>
+<path d="M 370 125 L 420 125" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 420.00 125.00 L 411.00 129.00 L 411.00 121.00 Z" fill="#000" stroke="#000"/>
+<path d="M 370 360 L 440 360 L 440 184" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 440.00 184.00 L 444.00 193.00 L 436.00 193.00 Z" fill="#000" stroke="#000"/>
+<path d="M 560 310 L 560 184" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 560.00 184.00 L 564.00 193.00 L 556.00 193.00 Z" fill="#000" stroke="#000"/>
+<path d="M 700 310 L 700 182" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 700.00 182.00 L 704.00 191.00 L 696.00 191.00 Z" fill="#000" stroke="#000"/>
+<path d="M 500 437 L 500 520 L 105 520 L 105 400" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 105.00 400.00 L 109.00 409.00 L 101.00 409.00 Z" fill="#000" stroke="#000"/>
+<path d="M 740 352 L 810 352" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 810.00 352.00 L 801.00 356.00 L 801.00 348.00 Z" fill="#000" stroke="#000"/>
+<path d="M 810 422 L 740 422" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 740.00 422.00 L 749.00 418.00 L 749.00 426.00 Z" fill="#000" stroke="#000"/>
+<path d="M 1170 300 L 1170 140 L 920 140" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 920.00 140.00 L 929.00 136.00 L 929.00 144.00 Z" fill="#000" stroke="#000"/>
+<path d="M 1270 440 L 1285 440 L 1285 88 L 1090 88" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 1090.00 88.00 L 1099.00 84.00 L 1099.00 92.00 Z" fill="#000" stroke="#000"/>
+<path d="M 1430 320 L 1430 25 L 800 25 L 800 40" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 800.00 40.00 L 796.00 31.00 L 804.00 31.00 Z" fill="#000" stroke="#000"/>
+<path d="M 1430 490 L 1430 530 L 720 530 L 720 437" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 720.00 437.00 L 724.00 446.00 L 716.00 446.00 Z" fill="#000" stroke="#000"/>
+<path d="M 580 560 L 580 437" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 580.00 437.00 L 584.00 446.00 L 576.00 446.00 Z" fill="#000" stroke="#000"/>
+<path d="M 680 437 L 680 590" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 680.00 590.00 L 676.00 581.00 L 684.00 581.00 Z" fill="#000" stroke="#000"/>
+<path d="M 650 700 L 650 645" fill="none" stroke="#000000" stroke-miterlimit="10" stroke-dasharray="3 3"/>
+<path d="M 650.00 645.00 L 656.50 658.00 L 643.50 658.00 Z" fill="#fff" stroke="#000"/>
+<path d="M 880 700 L 880 645" fill="none" stroke="#000000" stroke-miterlimit="10" stroke-dasharray="3 3"/>
+<path d="M 880.00 645.00 L 886.50 658.00 L 873.50 658.00 Z" fill="#fff" stroke="#000"/>
+<path d="M 1040 760 L 1100 760" fill="none" stroke="#000000" stroke-miterlimit="10"/>
+<path d="M 1100.00 760.00 L 1091.00 764.00 L 1091.00 756.00 Z" fill="#000" stroke="#000"/>
+<rect x="153.7" y="159.5" width="92.5" height="14" fill="#ffffff"/><text x="200.0" y="170.5" font-size="11px" text-anchor="middle" fill="#000000">set_gameplay_ui()</text>
+<rect x="447.9" y="63.0" width="134.1" height="14" fill="#ffffff"/><text x="515.0" y="74.0" font-size="11px" text-anchor="middle" fill="#000000">new_game() / load_game()</text>
+<rect x="369.2" y="118.0" width="51.6" height="14" fill="#ffffff"/><text x="395.0" y="129.0" font-size="11px" text-anchor="middle" fill="#000000">die_fade()</text>
+<rect x="392.8" y="250.8" width="94.4" height="14" fill="#ffffff"/><text x="440.0" y="261.8" font-size="11px" text-anchor="middle" fill="#000000">go_to(main_menu)</text>
+<rect x="534.2" y="240.0" width="51.6" height="14" fill="#ffffff"/><text x="560.0" y="251.0" font-size="11px" text-anchor="middle" fill="#000000">die_fade()</text>
+<rect x="644.5" y="239.0" width="110.9" height="14" fill="#ffffff"/><text x="700.0" y="250.0" font-size="11px" text-anchor="middle" fill="#000000">get/set_player_value()</text>
+<rect x="226.6" y="513.0" width="174.6" height="14" fill="#ffffff"/><text x="313.9" y="524.0" font-size="11px" text-anchor="middle" fill="#000000">health_changed → update_health()</text>
+<rect x="752.3" y="345.0" width="45.4" height="14" fill="#ffffff"/><text x="775.0" y="356.0" font-size="11px" text-anchor="middle" fill="#000000">bounce()</text>
+<rect x="763.0" y="415.0" width="24.0" height="14" fill="#ffffff"/><text x="775.0" y="426.0" font-size="11px" text-anchor="middle" fill="#000000">die()</text>
+<rect x="997.7" y="133.0" width="156.2" height="14" fill="#ffffff"/><text x="1075.8" y="144.0" font-size="11px" text-anchor="middle" fill="#000000">set_checkpoint() / save_game()</text>
+<rect x="1247.3" y="195.1" width="75.4" height="14" fill="#ffffff"/><text x="1285.0" y="206.1" font-size="11px" text-anchor="middle" fill="#000000">next_spawn_id</text>
+<rect x="1097.5" y="18.0" width="221.0" height="14" fill="#ffffff"/><text x="1208.0" y="29.0" font-size="11px" text-anchor="middle" fill="#000000">set_player_value() / set_flag() / save_game()</text>
+<rect x="1036.4" y="523.0" width="108.4" height="14" fill="#ffffff"/><text x="1090.7" y="534.0" font-size="11px" text-anchor="middle" fill="#000000">activate_low_gravity()</text>
+<rect x="542.0" y="491.5" width="76.0" height="14" fill="#ffffff"/><text x="580.0" y="502.5" font-size="11px" text-anchor="middle" fill="#000000">take_damage()</text>
+<rect x="661.6" y="475.9" width="36.9" height="14" fill="#ffffff"/><text x="680.0" y="486.9" font-size="11px" text-anchor="middle" fill="#000000">attacks</text>
+<rect x="1058.3" y="753.0" width="23.4" height="14" fill="#ffffff"/><text x="1070.0" y="764.0" font-size="11px" text-anchor="middle" fill="#000000">fall()</text>
+</g></svg>

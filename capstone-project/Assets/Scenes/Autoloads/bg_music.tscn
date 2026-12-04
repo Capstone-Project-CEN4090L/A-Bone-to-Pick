@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d0eqfm0ca6unb"]
+
+[ext_resource type="AudioStream" uid="uid://btpwhdh8ts8cq" path="res://Assets/Sounds/music/WorldAlternate.mp3" id="1_7olww"]
+
+[node name="music" type="AudioStreamPlayer" unique_id=1267457194]
+stream = ExtResource("1_7olww")
+volume_db = -15.0
+autoplay = true
+bus = &"Music"

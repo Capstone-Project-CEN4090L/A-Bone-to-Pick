@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://4m4jvu72r70s"]
+
+[ext_resource type="Script" uid="uid://dsu6cq6dxe8v8" path="res://Assets/Scripts/Powerups/air_attack_pickup.gd" id="1_l1ftv"]
+[ext_resource type="Texture2D" uid="uid://e236qhcgd6bj" path="res://Assets/Sprites/powerups/airatt.png" id="2_he5br"]
+[ext_resource type="Texture2D" uid="uid://dmmtakmdma68j" path="res://Assets/Sprites/powerups/glow.png" id="2_n85gt"]
+[ext_resource type="FontFile" uid="uid://baqd61fypdtw4" path="res://Assets/Fonts/GermaniaOne-Regular.ttf" id="4_8kt4q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_biyew"]
+size = Vector2(128, 127)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lgbq3"]
+font = ExtResource("4_8kt4q")
+font_size = 50
+
+[node name="AirAttackPickup" type="Area2D" unique_id=349824792]
+scale = Vector2(0.5, 0.5)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_l1ftv")
+
+[node name="Glow" type="Sprite2D" parent="." unique_id=771949493]
+position = Vector2(4, -9.536743e-07)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_n85gt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=181139592]
+texture = ExtResource("2_he5br")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=252724052]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_biyew")
+
+[node name="Label" type="Label" parent="." unique_id=1831402800]
+visible = false
+offset_left = -326.0
+offset_top = -154.0
+offset_right = 328.0
+offset_bottom = 55.0
+text = "Attack (C) in the air
+to initiate an air attack!"
+label_settings = SubResource("LabelSettings_lgbq3")
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

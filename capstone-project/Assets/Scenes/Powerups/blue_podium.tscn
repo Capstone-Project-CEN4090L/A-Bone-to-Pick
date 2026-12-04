@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c7ppaga7qfpij"]
+
+[ext_resource type="Texture2D" uid="uid://dp5btkppm2i2b" path="res://Assets/Sprites/powerups/podiumblue.png" id="1_mhep4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_biyew"]
+size = Vector2(144, 84)
+
+[node name="BluePodium" type="StaticBody2D" unique_id=1179382950]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2108082140]
+position = Vector2(0, 35)
+shape = SubResource("RectangleShape2D_biyew")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1759918702]
+texture = ExtResource("1_mhep4")

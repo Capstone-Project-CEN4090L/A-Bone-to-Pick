@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://p3ih6dufe4qr"]
+
+[ext_resource type="Script" uid="uid://cv0fyk8n33t16" path="res://Assets/Scripts/Misc/save_station.gd" id="1_vhljj"]
+[ext_resource type="Texture2D" uid="uid://cfrtcdkf4vfm7" path="res://Assets/Sprites/station/savestationv2.png" id="2_7t7wn"]
+[ext_resource type="FontFile" uid="uid://baqd61fypdtw4" path="res://Assets/Fonts/GermaniaOne-Regular.ttf" id="3_is4j5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rb3q5"]
+size = Vector2(126.75, 128.25)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rwoju"]
+font = ExtResource("3_is4j5")
+font_size = 140
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(3, 3)
+
+[node name="SaveStation" type="Area2D" unique_id=1323137895]
+collision_mask = 5
+script = ExtResource("1_vhljj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=962653018]
+shape = SubResource("RectangleShape2D_rb3q5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1460691891]
+z_index = -1
+position = Vector2(0, -8)
+scale = Vector2(0.7774689, 0.7774689)
+texture = ExtResource("2_7t7wn")
+
+[node name="Prompt" type="Label" parent="." unique_id=1904414688]
+offset_left = -91.0
+offset_top = -108.0
+offset_right = 825.0
+offset_bottom = 219.00003
+scale = Vector2(0.2, 0.2)
+text = "Press 'E' to Save"
+label_settings = SubResource("LabelSettings_rwoju")
+horizontal_alignment = 1

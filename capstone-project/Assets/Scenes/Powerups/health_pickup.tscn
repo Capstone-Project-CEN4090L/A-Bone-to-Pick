@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bxtmcb8iwjgqa"]
+
+[ext_resource type="Script" uid="uid://bnad1oe1cxecm" path="res://Assets/Scripts/Powerups/health_pickup.gd" id="1_55k32"]
+[ext_resource type="Texture2D" uid="uid://k1yywnfc65bh" path="res://Assets/Sprites/UI/fullheart.png" id="2_2qilg"]
+[ext_resource type="Texture2D" uid="uid://dmmtakmdma68j" path="res://Assets/Sprites/powerups/glow.png" id="2_r6h8i"]
+[ext_resource type="FontFile" uid="uid://baqd61fypdtw4" path="res://Assets/Fonts/GermaniaOne-Regular.ttf" id="4_r6h8i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_biyew"]
+size = Vector2(76, 68)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sqgg8"]
+font = ExtResource("4_r6h8i")
+font_size = 50
+
+[node name="HealthPickup" type="Area2D" unique_id=1307667603]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_55k32")
+
+[node name="Glow" type="Sprite2D" parent="." unique_id=1495538223]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_r6h8i")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1473821791]
+texture = ExtResource("2_2qilg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=448224904]
+shape = SubResource("RectangleShape2D_biyew")
+
+[node name="Label" type="Label" parent="." unique_id=2110384385]
+visible = false
+offset_left = -325.0
+offset_top = -82.0
+offset_right = 329.0
+offset_bottom = 127.0
+text = "HP UP!"
+label_settings = SubResource("LabelSettings_sqgg8")
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
